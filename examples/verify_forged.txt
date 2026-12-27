@@ -1,0 +1,2 @@
+INVALID: 1 problem(s) in 47 entries
+  ! SEAL_INVALID: the seal does not match the receipt head hash

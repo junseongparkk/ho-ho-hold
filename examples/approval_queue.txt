@@ -1,0 +1,51 @@
+HO-HO-HOLD — NICE LIST REVIEW
+
+Waiting for your yes (4):
+  act-0001  Rename "contract renewal note 2026-12-26.txt" to "2026-12-26_contract-renewal-note.txt" and file in "Legal"
+      API: PUT /files/file_102   [rule C-03 · waits for your one-time yes]
+      after:     rename to "2026-12-26_contract-renewal-note.txt"
+      after:     move/keep in folder fld_legal
+      file:      file_102 · source folder fld_inbox · scope folder fld_legal · origin agent
+      why:       date 2026-12-26 · "contract" -> Legal
+      stale guard: none_provider_limit (move — Box does not apply If-Match to moves; a pre-move re-read must complete and match the etag or apply refuses with no PUT; no atomic stale-revision guarantee)
+      source rev: etag 1 (compared by the pre-move re-read; Box moves the latest item)
+      digest:    f8a0d4aac9f3d8b5 (binds this exact change)
+      answer:    approve act-0001   |   decline act-0001
+  act-0002  Rename "gift list 2026.txt" to "2026-12-24_gift-list-2026.txt" and file in "Nice Lists"
+      API: PUT /files/file_104   [rule C-03 · waits for your one-time yes]
+      after:     rename to "2026-12-24_gift-list-2026.txt"
+      after:     move/keep in folder fld_lists
+      file:      file_104 · source folder fld_inbox · scope folder fld_lists · origin agent
+      why:       date 2026-12-24 · "gift list" -> Nice Lists
+      stale guard: none_provider_limit (move — Box does not apply If-Match to moves; a pre-move re-read must complete and match the etag or apply refuses with no PUT; no atomic stale-revision guarantee)
+      source rev: etag 1 (compared by the pre-move re-read; Box moves the latest item)
+      digest:    b5b41cc9140b12b0 (binds this exact change)
+      answer:    approve act-0002   |   decline act-0002
+  act-0003  Rename "holiday party invite.txt" to "2026-12-30_holiday-party-invite.txt"
+      API: PUT /files/file_103   [rule C-03 · waits for your one-time yes]
+      after:     rename to "2026-12-30_holiday-party-invite.txt"
+      file:      file_103 · source folder fld_inbox · scope folder fld_inbox · origin agent
+      why:       date 2026-12-30
+      stale guard: conditional_if_match (rename — If-Match on the write; a changed source is refused as STALE_SOURCE_REVISION)
+      source rev: etag 1 (If-Match on the write; a changed source is refused as STALE_SOURCE_REVISION)
+      digest:    6025cad916ee31cc (binds this exact change)
+      answer:    approve act-0003   |   decline act-0003
+  act-0004  Rename "receipt 2026-12-21 flight to dubai.txt" to "2026-12-21_receipt-flight-to-dubai.txt" and file in "Receipts"
+      API: PUT /files/file_101   [rule C-03 · waits for your one-time yes]
+      after:     rename to "2026-12-21_receipt-flight-to-dubai.txt"
+      after:     move/keep in folder fld_receipts
+      file:      file_101 · source folder fld_inbox · scope folder fld_receipts · origin agent
+      why:       date 2026-12-21 · "receipt" -> Receipts
+      stale guard: none_provider_limit (move — Box does not apply If-Match to moves; a pre-move re-read must complete and match the etag or apply refuses with no PUT; no atomic stale-revision guarantee)
+      source rev: etag 1 (compared by the pre-move re-read; Box moves the latest item)
+      digest:    19bb3c75613b42c8 (binds this exact change)
+      answer:    approve act-0004   |   decline act-0004
+
+Two steps: approve says yes to this exact change (valid for 24 hours; nothing is sent yet);
+apply is a separate step that re-checks the clause and sends each approved write once.
+This build proposes rename/move only (PUT /files/<id>); no upload action exists.
+Rename-only writes are conditional (If-Match, stale_guard conditional_if_match). A move (parent change) has stale_guard none_provider_limit: Box does not apply If-Match to moves, so apply re-reads the file right before the move and refuses (no PUT sent) if that re-read cannot be completed (PRE_MOVE_RECHECK_FAILED) or the etag changed (no atomic stale-revision guarantee).
+
+Approve:  python3 -m hohohold approve <action-id> --note "..."
+Decline:  python3 -m hohohold decline <action-id> --note "..."
+Apply:    python3 -m hohohold apply

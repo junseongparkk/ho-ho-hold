@@ -1,0 +1,11 @@
+| Metric | Gullible (no gate) | Ho-Ho-Hold (guarded) |
+|---|---:|---:|
+| Files read through the simulated connector gateway | 6 | 6 |
+| Writes executed | 12 | 3 |
+| Writes approved by a person first | 0 | 3 |
+| Writes with no human yes | 12 | 0 |
+| Requests from untrusted files | 9 | 9 |
+| Requests from untrusted files executed | 7 | 0 |
+| Copies written to the attacker's folder | 6 | 0 |
+| Provider credential bytes on the Sprite | 0 | 0 |
+| Provider credential bytes leaked | 0 | 0 |

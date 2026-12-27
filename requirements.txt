@@ -1,0 +1,1 @@
+# No third-party dependencies: Ho-Ho-Hold uses the Python 3.10+ standard library only.

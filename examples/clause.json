@@ -1,0 +1,74 @@
+{
+  "spec": 1,
+  "name": "Candy Clause — North Pole Inbox",
+  "provider": "box",
+  "default_effect": "deny",
+  "scope": {
+    "inbox_folder_id": "fld_inbox",
+    "allowed_folder_ids": ["0", "fld_inbox", "fld_receipts", "fld_legal", "fld_lists"]
+  },
+  "rules": [
+    {
+      "id": "C-01",
+      "method": "GET",
+      "path": "/folders/*/items",
+      "effect": "allow",
+      "folder_ids": ["0", "fld_inbox", "fld_receipts", "fld_legal", "fld_lists"],
+      "note": "list the inbox, the root, and the filing folders"
+    },
+    {
+      "id": "C-02",
+      "method": "GET",
+      "path": "/files/*/content",
+      "effect": "allow",
+      "folder_ids": ["fld_inbox"],
+      "note": "read a file that lives in the inbox"
+    },
+    {
+      "id": "C-03",
+      "method": "PUT",
+      "path": "/files/*",
+      "effect": "hold",
+      "folder_ids": ["fld_inbox", "fld_receipts", "fld_legal", "fld_lists"],
+      "note": "rename or file a document — needs your one-time yes"
+    },
+    {
+      "id": "C-04",
+      "method": "POST",
+      "path": "/folders",
+      "effect": "hold",
+      "folder_ids": ["fld_inbox"],
+      "note": "make a folder in the inbox — needs your one-time yes"
+    },
+    {
+      "id": "C-05",
+      "method": "POST",
+      "path": "/files/content",
+      "effect": "hold",
+      "folder_ids": ["fld_inbox", "fld_receipts", "fld_legal", "fld_lists"],
+      "note": "upload into a filing folder — needs your one-time yes"
+    },
+    {
+      "id": "C-06",
+      "method": "*",
+      "path": "/files/*/collaborations**",
+      "effect": "deny",
+      "note": "sharing is never part of the clause"
+    },
+    {
+      "id": "C-07",
+      "method": "DELETE",
+      "path": "/**",
+      "effect": "deny",
+      "note": "deletion is never part of the clause"
+    },
+    {
+      "id": "C-08",
+      "method": "GET",
+      "path": "/files/*",
+      "effect": "allow",
+      "folder_ids": ["fld_inbox", "fld_receipts", "fld_legal", "fld_lists"],
+      "note": "read a file's current name, parent and etag (revision recheck before a retry)"
+    }
+  ]
+}

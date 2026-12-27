@@ -1,0 +1,8 @@
+{
+  "provider": "box",
+  "connection_id": "conn_hohohold_demo",
+  "gateway_base_url": "http://sprite.internal/v1/gateway/box/conn_hohohold_demo",
+  "match": "connected",
+  "usage_snippet": "curl -sS $gateway/folders/fld_inbox/items",
+  "source": "offline fixture shaped like: sprite-env connectors find box"
+}

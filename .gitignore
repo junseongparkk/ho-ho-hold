@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.env
+.hohohold/
+*.egg-info/
+.pytest_cache/
+.lock

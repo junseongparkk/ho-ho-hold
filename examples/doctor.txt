@@ -1,0 +1,6 @@
+HO-HO-HOLD DOCTOR
+  [PASS] no provider credentials in the Sprite environment — none found (checked BOX_*, GITHUB_*, OPENAI_*, SLACK_*, AGENTMAIL_* ... names)
+  [PASS] Python 3.10+ — 3.12.16
+  [PASS] Candy Clause manifest — Candy Clause — North Pole Inbox · 8 rules · digest f2c299882c8eb649
+  [PASS] connector descriptor — box · conn_hohohold_demo · http://sprite.internal/v1/gateway/box/conn_hohohold_demo
+RESULT: ALL CHECKS PASS
