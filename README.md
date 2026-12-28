@@ -4,6 +4,8 @@
 
 Junseong Park · Independent researcher · B.B.A., Korea University
 
+**Live demo:** <https://hohohold-caocf.sprites.app> · **Read-only interactive GitHub Pages mirror:** <https://junseongparkk.github.io/ho-ho-hold/> — if the live Sprite stops after its free credit expires on 2027-01-03, this static mirror of the same synthetic fixture stays up.
+
 Ho-Ho-Hold opens one Box folder each morning through the **Box Sprites connector**
 (so the Box OAuth credential stays with the connector rather than being stored by
 the Sprite-side client), reads the new files, writes you a short

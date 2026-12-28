@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Ho-Ho-Hold — read-only interactive demo mirror</title>
+<meta name="description" content="Static, read-only mirror of the Ho-Ho-Hold synthetic-fixture demo: Morning Delivery, Nice List, Naughty List, gateway ledger, a 47-entry receipt explorer and in-browser hash-chain verification.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23b3261e'/%3E%3Cpath d='M3 8h10v2H3z' fill='%23fffdf8'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="mirror.css">
+</head>
+<body>
+<a class="skip" href="#view">Skip to content</a>
+<header class="knit">
+  <div class="knit-in">
+    <div class="kicker">Fly.io Hack-mas 2026 · Fly.io Sprites · Box connector · Nice List</div>
+    <h1>Ho-Ho-Hold</h1>
+    <p class="sub">A personal Box inbox agent designed to run on a Fly.io Sprite — it holds every supported state-changing action until you say yes.</p>
+    <p class="mirror-banner" id="mirror-banner">Read-only interactive mirror · synthetic fixture demo · fallback mirror for the live Sprite (credit expires 2027-01-03)</p>
+    <div class="badges">
+      <span class="badge ok" id="badge-verdict">Receipt: VALID · 47 entries</span>
+      <span class="badge">Synthetic fixture · fictional files</span>
+      <span class="badge">Static page · 0 network calls</span>
+      <span class="badge">Provider key on Sprite: none</span>
+    </div>
+    <p class="affil">Junseong Park · Independent researcher · B.B.A., Korea University</p>
+  </div>
+</header>
+<nav class="tabs" id="tabs" role="tablist" aria-label="Mirror sections"></nav>
+<main id="view" tabindex="-1">
+  <noscript>
+    <p class="note">This mirror draws on the bundled <code>mirror-data.js</code> file. Enable JavaScript to explore the synthetic fixture.</p>
+  </noscript>
+</main>
+<footer class="foot">
+  <div class="foot-in">
+    <p><strong>About this mirror.</strong> This page is a static, read-only reproduction of the Ho-Ho-Hold synthetic-fixture demo: six fictional files, two of them booby-trapped. It is a fallback for the live Fly.io Sprite at <a href="https://hohohold-caocf.sprites.app">hohohold-caocf.sprites.app</a>, whose free welcome credit expires on 2027-01-03.</p>
+    <p>Nothing here leaves the page: no external scripts, fonts, images or API calls. The real system has no approve endpoint either — approvals happen in the Sprite shell with <code>python3 -m hohohold approve</code>, and the receipt is checked offline with <code>python3 -m hohohold verify examples/nice_list_receipt.json --demo-key</code>.</p>
+    <p>Source: <a href="https://github.com/junseongparkk/ho-ho-hold">github.com/junseongparkk/ho-ho-hold</a> · Junseong Park · Independent researcher · B.B.A., Korea University</p>
+  </div>
+</footer>
+<script src="mirror-data.js"></script>
+<script src="mirror.js"></script>
+</body>
+</html>
