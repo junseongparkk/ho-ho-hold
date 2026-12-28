@@ -105,6 +105,20 @@
       }
     }
   }).observe(view, { childList: true, subtree: true, attributes: true, attributeFilter: ["class"] });
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var root = document.documentElement, tick = false;
+  function paint() {
+    tick = false;
+    var max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    var p = Math.min(1, Math.max(0, window.scrollY / max));
+    var hp = Math.min(1, Math.max(0, window.scrollY / 380));
+    root.style.setProperty("--p", p.toFixed(4));
+    root.style.setProperty("--hp", hp.toFixed(4));
+  }
+  window.addEventListener("scroll", function () {
+    if (!tick) { tick = true; window.requestAnimationFrame(paint); }
+  }, { passive: true });
+  paint();
 })();
 </script>
 <script src="mirror-data.js"></script>
