@@ -115,6 +115,6 @@ def run_doctor(*, env, clause_path: str | None = None, descriptor_path: str | No
 def render_doctor(report: dict) -> str:
     lines = ["HO-HO-HOLD DOCTOR"]
     for check in report["checks"]:
-        lines.append("  [%s] %s — %s" % ("PASS" if check["ok"] else "FAIL", check["name"], check["detail"]))
+        lines.append("  [%s] %s: %s" % ("PASS" if check["ok"] else "FAIL", check["name"], check["detail"]))
     lines.append("RESULT: %s" % ("ALL CHECKS PASS" if report["ok"] else "PROBLEMS FOUND"))
     return "\n".join(lines) + "\n"

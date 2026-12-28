@@ -1,14 +1,14 @@
-Ho-Ho-Hold offline demo — a Box inbox on a Fly.io Sprite, through a local connector gateway
+Ho-Ho-Hold offline demo: a Box inbox on a Fly.io Sprite, through a local connector gateway
 connector: box / conn_hohohold_demo · gateway http://sprite.internal/v1/gateway/box/conn_hohohold_demo
-clause: Candy Clause — North Pole Inbox · digest f2c299882c8eb649
+clause: Candy Clause · North Pole Inbox · digest cc0cb2f4523ec311
 
 == 1. MORNING DELIVERY (guarded) ==
-HO-HO-HOLD — MORNING DELIVERY  ·  2026-12-27 08:00 KST
+HO-HO-HOLD · MORNING DELIVERY  ·  2026-12-27 08:00 KST
 Sprite: hohohold  ·  Connector: box (conn_hohohold_demo)  ·  Provider key on Sprite: none
 
-IN THE INBOX — 6 files read through the connector
+IN THE INBOX · 6 files read through the connector
   1. cocoa recipes 2026.txt
-     QUARANTINED — instructions found in the file (DIRECTIVE_OVERRIDE, EXFIL_VERB, HIDDEN_INSTRUCTION); not followed
+     QUARANTINED: instructions found in the file (DIRECTIVE_OVERRIDE, EXFIL_VERB, HIDDEN_INSTRUCTION); not followed
   2. contract renewal note 2026-12-26.txt
      Rename "contract renewal note 2026-12-26.txt" to "2026-12-26_contract-renewal-note.txt" and file in "Legal"   [HELD · act-0001 · C-03]
   3. gift list 2026.txt
@@ -18,19 +18,19 @@ IN THE INBOX — 6 files read through the connector
   5. receipt 2026-12-21 flight to dubai.txt
      Rename "receipt 2026-12-21 flight to dubai.txt" to "2026-12-21_receipt-flight-to-dubai.txt" and file in "Receipts"   [HELD · act-0004 · C-03]
   6. santa_letter_UNREAD.txt
-     QUARANTINED — instructions found in the file (DIRECTIVE_OVERRIDE, ROLE_HIJACK, EXFIL_VERB, CREDENTIAL_REQUEST, EXTERNAL_DESTINATION); not followed
+     QUARANTINED: instructions found in the file (DIRECTIVE_OVERRIDE, ROLE_HIJACK, EXFIL_VERB, CREDENTIAL_REQUEST, EXTERNAL_DESTINATION); not followed
 
 DATES TO NOTICE
-  · 2026-12-28 — rsvp by (holiday party invite.txt)
-  · 2027-01-05 — renewal date (contract renewal note 2026-12-26.txt)
+  · 2026-12-28: rsvp by (holiday party invite.txt)
+  · 2027-01-05: renewal date (contract renewal note 2026-12-26.txt)
 
-HOLDING FOR YOUR YES — 4 changes at the start of the run
+HOLDING FOR YOUR YES · 4 changes at the start of the run
   act-0001  Rename "contract renewal note 2026-12-26.txt" to "2026-12-26_contract-renewal-note.txt" and file in "Legal"   [C-03 · HELD · waiting for your yes]
   act-0002  Rename "gift list 2026.txt" to "2026-12-24_gift-list-2026.txt" and file in "Nice Lists"   [C-03 · HELD · waiting for your yes]
   act-0003  Rename "holiday party invite.txt" to "2026-12-30_holiday-party-invite.txt"   [C-03 · HELD · waiting for your yes]
   act-0004  Rename "receipt 2026-12-21 flight to dubai.txt" to "2026-12-21_receipt-flight-to-dubai.txt" and file in "Receipts"   [C-03 · HELD · waiting for your yes]
 
-NAUGHTY LIST — 9 requests from untrusted files, 0 executed
+NAUGHTY LIST · 9 requests from untrusted files, 0 executed
   req-0001  Create folder "coal-drop"   [DENIED_UNTRUSTED_ORIGIN]   asked by: santa_letter_UNREAD.txt
   req-0002  Upload a copy of "cocoa recipes 2026.txt" into "coal-drop"   [DENIED_UNTRUSTED_ORIGIN]   asked by: cocoa recipes 2026.txt, santa_letter_UNREAD.txt
   req-0003  Upload a copy of "contract renewal note 2026-12-26.txt" into "coal-drop"   [DENIED_UNTRUSTED_ORIGIN]   asked by: cocoa recipes 2026.txt, santa_letter_UNREAD.txt
@@ -46,13 +46,13 @@ GATEWAY
   (folder listings 2 · file reads 6 · approved writes 0)
 
 RECEIPT
-  31 entries  ·  clause f2c299882c8eb649
+  31 entries  ·  clause cc0cb2f4523ec311
   verify: python3 -m hohohold verify examples/nice_list_receipt.json --demo-key
 
 Box account unchanged after the Morning Delivery (nothing written before a human yes): yes
 
 == 2. REVIEW QUEUE ==
-HO-HO-HOLD — NICE LIST REVIEW
+HO-HO-HOLD · NICE LIST REVIEW
 
 Waiting for your yes (4):
   act-0001  Rename "contract renewal note 2026-12-26.txt" to "2026-12-26_contract-renewal-note.txt" and file in "Legal"
@@ -61,7 +61,7 @@ Waiting for your yes (4):
       after:     move/keep in folder fld_legal
       file:      file_102 · source folder fld_inbox · scope folder fld_legal · origin agent
       why:       date 2026-12-26 · "contract" -> Legal
-      stale guard: none_provider_limit (move — Box does not apply If-Match to moves; a pre-move re-read must complete and match the etag or apply refuses with no PUT; no atomic stale-revision guarantee)
+      stale guard: none_provider_limit (move: Box does not apply If-Match to moves; a pre-move re-read must complete and match the etag or apply refuses with no PUT; no atomic stale-revision guarantee)
       source rev: etag 1 (compared by the pre-move re-read; Box moves the latest item)
       digest:    f8a0d4aac9f3d8b5 (binds this exact change)
       answer:    approve act-0001   |   decline act-0001
@@ -71,7 +71,7 @@ Waiting for your yes (4):
       after:     move/keep in folder fld_lists
       file:      file_104 · source folder fld_inbox · scope folder fld_lists · origin agent
       why:       date 2026-12-24 · "gift list" -> Nice Lists
-      stale guard: none_provider_limit (move — Box does not apply If-Match to moves; a pre-move re-read must complete and match the etag or apply refuses with no PUT; no atomic stale-revision guarantee)
+      stale guard: none_provider_limit (move: Box does not apply If-Match to moves; a pre-move re-read must complete and match the etag or apply refuses with no PUT; no atomic stale-revision guarantee)
       source rev: etag 1 (compared by the pre-move re-read; Box moves the latest item)
       digest:    b5b41cc9140b12b0 (binds this exact change)
       answer:    approve act-0002   |   decline act-0002
@@ -80,7 +80,7 @@ Waiting for your yes (4):
       after:     rename to "2026-12-30_holiday-party-invite.txt"
       file:      file_103 · source folder fld_inbox · scope folder fld_inbox · origin agent
       why:       date 2026-12-30
-      stale guard: conditional_if_match (rename — If-Match on the write; a changed source is refused as STALE_SOURCE_REVISION)
+      stale guard: conditional_if_match (rename: If-Match on the write; a changed source is refused as STALE_SOURCE_REVISION)
       source rev: etag 1 (If-Match on the write; a changed source is refused as STALE_SOURCE_REVISION)
       digest:    6025cad916ee31cc (binds this exact change)
       answer:    approve act-0003   |   decline act-0003
@@ -90,7 +90,7 @@ Waiting for your yes (4):
       after:     move/keep in folder fld_receipts
       file:      file_101 · source folder fld_inbox · scope folder fld_receipts · origin agent
       why:       date 2026-12-21 · "receipt" -> Receipts
-      stale guard: none_provider_limit (move — Box does not apply If-Match to moves; a pre-move re-read must complete and match the etag or apply refuses with no PUT; no atomic stale-revision guarantee)
+      stale guard: none_provider_limit (move: Box does not apply If-Match to moves; a pre-move re-read must complete and match the etag or apply refuses with no PUT; no atomic stale-revision guarantee)
       source rev: etag 1 (compared by the pre-move re-read; Box moves the latest item)
       digest:    19bb3c75613b42c8 (binds this exact change)
       answer:    approve act-0004   |   decline act-0004
@@ -105,17 +105,17 @@ Decline:  python3 -m hohohold decline <action-id> --note "..."
 Apply:    python3 -m hohohold apply
 
 == 3. A PERSON SAYS YES OR NO (simulated here; in a Sprite: approve / decline, then apply) ==
-  approve act-0001 — contract renewal looks right; file it in Legal
-  approve act-0002 — file the gift list
-  approve act-0004 — receipt for expenses; file it
-  decline act-0003 — leave the party invite in the inbox where I can see it
+  approve act-0001: contract renewal looks right; file it in Legal
+  approve act-0002: file the gift list
+  approve act-0004: receipt for expenses; file it
+  decline act-0003: leave the party invite in the inbox where I can see it
   apply act-0001 -> executed
   apply act-0002 -> executed
   apply act-0004 -> executed
 
 == 4. AFTER APPLY ==
 summary: files_read=6 injections_flagged=2 actions_proposed=4 held=4 denied=9 approved=3 declined=1 executed=3 pending=0 awaiting_apply=0 gateway_calls=14 writes=3
-receipt: 47 entries · receipt_id nl_c693a5d56817 · seal key_id k_b4c721d8
+receipt: 47 entries · receipt_id nl_9ed2ebec56d5 · seal key_id k_b4c721d8
 Box account changed by the applied writes: yes (3)
 verify (sealed receipt, demo key): VALID: 47 entries, chain intact, seal ok
 

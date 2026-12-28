@@ -251,7 +251,7 @@ class PublicModeTests(unittest.TestCase):
             status, page, _ = self.fetch_with_headers(server, path, spoof)
             self.assertEqual(status, 200, path)
             self.assertIn("SYNTHETIC FIXTURE", page, path)
-            self.assertNotIn("Morning Delivery — what arrived", page, path)
+            self.assertNotIn("Morning Delivery: what arrived", page, path)
             for leaked in ("contract renewal", "santa_letter", "coal-drop", "file_101", "fld_inbox",
                            "sprite.internal", "conn_hohohold_demo", "display:none"):
                 self.assertNotIn(leaked, page, (path, leaked))

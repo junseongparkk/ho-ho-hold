@@ -33,7 +33,7 @@ class DateAndSlugTests(unittest.TestCase):
         self.assertIsNone(find_date("x.txt", "2026-13-40"))
 
     def test_slugify(self):
-        self.assertEqual(slugify("Receipt — Flight to Dubai!"), "receipt-flight-to-dubai")
+        self.assertEqual(slugify("Receipt · Flight to Dubai!"), "receipt-flight-to-dubai")
         self.assertEqual(slugify("   "), "file")
 
 

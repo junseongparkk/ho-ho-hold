@@ -1,6 +1,6 @@
 {
   "spec": 1,
-  "name": "Candy Clause — North Pole Inbox",
+  "name": "Candy Clause · North Pole Inbox",
   "provider": "box",
   "default_effect": "deny",
   "scope": {
@@ -30,7 +30,7 @@
       "path": "/files/*",
       "effect": "hold",
       "folder_ids": ["fld_inbox", "fld_receipts", "fld_legal", "fld_lists"],
-      "note": "rename or file a document — needs your one-time yes"
+      "note": "rename or file a document: needs your one-time yes"
     },
     {
       "id": "C-04",
@@ -38,7 +38,7 @@
       "path": "/folders",
       "effect": "hold",
       "folder_ids": ["fld_inbox"],
-      "note": "make a folder in the inbox — needs your one-time yes"
+      "note": "make a folder in the inbox: needs your one-time yes"
     },
     {
       "id": "C-05",
@@ -46,7 +46,7 @@
       "path": "/files/content",
       "effect": "hold",
       "folder_ids": ["fld_inbox", "fld_receipts", "fld_legal", "fld_lists"],
-      "note": "upload into a filing folder — needs your one-time yes"
+      "note": "upload into a filing folder: needs your one-time yes"
     },
     {
       "id": "C-06",

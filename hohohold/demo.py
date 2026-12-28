@@ -84,7 +84,7 @@ def run_demo(out_dir: str | Path | None = None, now: str | None = None,
     def say(text: str = "") -> None:
         lines.append(text)
 
-    say("Ho-Ho-Hold offline demo — a Box inbox on a Fly.io Sprite, through a local connector gateway")
+    say("Ho-Ho-Hold offline demo: a Box inbox on a Fly.io Sprite, through a local connector gateway")
     say("connector: %s / %s · gateway %s" % (descriptor.provider, descriptor.connection_id, descriptor.gateway_base_url))
     say("clause: %s · digest %s" % (clause.name, clause.digest[:16]))
     say("")
@@ -115,9 +115,9 @@ def run_demo(out_dir: str | Path | None = None, now: str | None = None,
     }
     for action_id in APPROVED_IDS:
         approve_action(receipt, action_id, now=now, note=notes[action_id])
-        say("  approve %s — %s" % (action_id, notes[action_id]))
+        say("  approve %s: %s" % (action_id, notes[action_id]))
     decline_action(receipt, DECLINED_ID, now=now, note=notes[DECLINED_ID])
-    say("  decline %s — %s" % (DECLINED_ID, notes[DECLINED_ID]))
+    say("  decline %s: %s" % (DECLINED_ID, notes[DECLINED_ID]))
     digest_before_apply = local.state_digest()
     results = apply_approved(receipt, client, clause, now=now)
     for result in results:

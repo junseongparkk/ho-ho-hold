@@ -41,11 +41,11 @@ class ReportFixture(unittest.TestCase):
 class MarkdownTests(ReportFixture):
     def test_delivery_markdown_has_sections_and_numbers(self):
         text = render_delivery_markdown(self.delivery, self.doc)
-        self.assertIn("HO-HO-HOLD — MORNING DELIVERY", text)
-        self.assertIn("IN THE INBOX — 6 files read through the connector", text)
+        self.assertIn("HO-HO-HOLD · MORNING DELIVERY", text)
+        self.assertIn("IN THE INBOX · 6 files read through the connector", text)
         self.assertIn("QUARANTINED", text)
-        self.assertIn("NAUGHTY LIST — 9 requests from untrusted files, 0 executed", text)
-        self.assertIn("HOLDING FOR YOUR YES — 4 changes at the start of the run", text)
+        self.assertIn("NAUGHTY LIST · 9 requests from untrusted files, 0 executed", text)
+        self.assertIn("HOLDING FOR YOUR YES · 4 changes at the start of the run", text)
         self.assertIn("DATES TO NOTICE", text)
         self.assertIn("2026-12-28", text)
         self.assertIn("Provider key on Sprite: none", text)

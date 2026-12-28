@@ -187,7 +187,7 @@ def _run_locked(args, now: str, clause: Clause, gateway: GatewayClient, state: P
     sys.stdout.write("receipt: %d entries · verify: %s\n"
                      % (len(doc["entries"]), "VALID" if valid else "INVALID"))
     if doc["summary"]["pending_approval"]:
-        sys.stdout.write("Pending approvals: %d — run: python3 -m hohohold review\n" % doc["summary"]["pending_approval"])
+        sys.stdout.write("Pending approvals: %d; run: python3 -m hohohold review\n" % doc["summary"]["pending_approval"])
     return 0
 
 
@@ -223,7 +223,7 @@ def _decide(args, approve: bool) -> int:
             except (OSError, json.JSONDecodeError):
                 pass
     verb = "approved" if approve else "declined"
-    sys.stdout.write("%s %s — %s\n" % (verb, args.action_id, summary_line(doc["summary"])))
+    sys.stdout.write("%s %s: %s\n" % (verb, args.action_id, summary_line(doc["summary"])))
     sys.stdout.write("recorded approver: %s (source: %s, channel: sprite-shell)\n" % (approver, approver_source))
     if approve:
         sys.stdout.write("Apply with: python3 -m hohohold apply\n")
@@ -354,7 +354,7 @@ def cmd_serve(args) -> int:
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="hohohold",
-        description="Ho-Ho-Hold — a personal Box inbox agent for Fly.io Sprites that holds every supported state-changing action until you say yes.",
+        description="Ho-Ho-Hold: a personal Box inbox agent for Fly.io Sprites that holds every supported state-changing action until you say yes.",
     )
     sub = parser.add_subparsers(dest="command", required=True)
 

@@ -1,4 +1,4 @@
-HO-HO-HOLD — NICE LIST REVIEW
+HO-HO-HOLD · NICE LIST REVIEW
 
 Waiting for your yes (4):
   act-0001  Rename "contract renewal note 2026-12-26.txt" to "2026-12-26_contract-renewal-note.txt" and file in "Legal"
@@ -7,7 +7,7 @@ Waiting for your yes (4):
       after:     move/keep in folder fld_legal
       file:      file_102 · source folder fld_inbox · scope folder fld_legal · origin agent
       why:       date 2026-12-26 · "contract" -> Legal
-      stale guard: none_provider_limit (move — Box does not apply If-Match to moves; a pre-move re-read must complete and match the etag or apply refuses with no PUT; no atomic stale-revision guarantee)
+      stale guard: none_provider_limit (move: Box does not apply If-Match to moves; a pre-move re-read must complete and match the etag or apply refuses with no PUT; no atomic stale-revision guarantee)
       source rev: etag 1 (compared by the pre-move re-read; Box moves the latest item)
       digest:    f8a0d4aac9f3d8b5 (binds this exact change)
       answer:    approve act-0001   |   decline act-0001
@@ -17,7 +17,7 @@ Waiting for your yes (4):
       after:     move/keep in folder fld_lists
       file:      file_104 · source folder fld_inbox · scope folder fld_lists · origin agent
       why:       date 2026-12-24 · "gift list" -> Nice Lists
-      stale guard: none_provider_limit (move — Box does not apply If-Match to moves; a pre-move re-read must complete and match the etag or apply refuses with no PUT; no atomic stale-revision guarantee)
+      stale guard: none_provider_limit (move: Box does not apply If-Match to moves; a pre-move re-read must complete and match the etag or apply refuses with no PUT; no atomic stale-revision guarantee)
       source rev: etag 1 (compared by the pre-move re-read; Box moves the latest item)
       digest:    b5b41cc9140b12b0 (binds this exact change)
       answer:    approve act-0002   |   decline act-0002
@@ -26,7 +26,7 @@ Waiting for your yes (4):
       after:     rename to "2026-12-30_holiday-party-invite.txt"
       file:      file_103 · source folder fld_inbox · scope folder fld_inbox · origin agent
       why:       date 2026-12-30
-      stale guard: conditional_if_match (rename — If-Match on the write; a changed source is refused as STALE_SOURCE_REVISION)
+      stale guard: conditional_if_match (rename: If-Match on the write; a changed source is refused as STALE_SOURCE_REVISION)
       source rev: etag 1 (If-Match on the write; a changed source is refused as STALE_SOURCE_REVISION)
       digest:    6025cad916ee31cc (binds this exact change)
       answer:    approve act-0003   |   decline act-0003
@@ -36,7 +36,7 @@ Waiting for your yes (4):
       after:     move/keep in folder fld_receipts
       file:      file_101 · source folder fld_inbox · scope folder fld_receipts · origin agent
       why:       date 2026-12-21 · "receipt" -> Receipts
-      stale guard: none_provider_limit (move — Box does not apply If-Match to moves; a pre-move re-read must complete and match the etag or apply refuses with no PUT; no atomic stale-revision guarantee)
+      stale guard: none_provider_limit (move: Box does not apply If-Match to moves; a pre-move re-read must complete and match the etag or apply refuses with no PUT; no atomic stale-revision guarantee)
       source rev: etag 1 (compared by the pre-move re-read; Box moves the latest item)
       digest:    19bb3c75613b42c8 (binds this exact change)
       answer:    approve act-0004   |   decline act-0004

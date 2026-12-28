@@ -1,4 +1,4 @@
-"""Ho-Ho-Hold — a personal Box inbox agent for Fly.io Sprites that holds every supported state-changing action until you say yes."""
+"""Ho-Ho-Hold: a personal Box inbox agent for Fly.io Sprites that holds every supported state-changing action until you say yes."""
 
 from .clause import Clause, ClauseError, Decision  # noqa: F401
 from .gateway import ConnectorDescriptor, ConnectorError, GatewayClient, GatewayHTTPError  # noqa: F401

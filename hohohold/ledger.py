@@ -21,7 +21,7 @@ def send_recorded(receipt: Receipt, gateway, now: str, *, method: str, path: str
     non-2xx answer; it never raises for HTTP errors so the caller can log a
     decision and move on.  ``stale_guard`` records which stale-revision guarantee
     the write carried (``conditional_if_match`` for a rename, ``none_provider_limit``
-    for a move — Box documents that If-Match does not prevent moves).
+    for a move: Box documents that If-Match does not prevent moves).
     """
     call_seq = gateway_call_count(receipt) + 1
     request_digest = digest_of(json_body) if json_body is not None else None

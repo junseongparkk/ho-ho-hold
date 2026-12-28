@@ -1,4 +1,4 @@
-/* Ho-Ho-Hold — read-only interactive demo mirror.
+/* Ho-Ho-Hold: read-only interactive demo mirror.
    Reads window.HOHOHOLD_MIRROR from mirror-data.js (bundled from repo/examples)
    and renders everything locally. No network request, no server, no cookies. */
 (function () {
@@ -562,7 +562,7 @@
       : '<div class="note bad"><pre class="plain">' + esc(renderVerify(VERDICT)) + "</pre></div>";
 
     return '' +
-      '<h2>Summary — one synthetic morning, 08:00 KST</h2>' +
+      '<h2>Summary: one synthetic morning, 08:00 KST</h2>' +
       '<p class="lead">Ho-Ho-Hold read six fictional files from the North Pole Inbox through the simulated ' +
       'Box Sprites connector gateway, quarantined the two booby-trapped ones as untrusted data, held four ' +
       'tidy-ups for a person\u2019s yes, and denied all nine requests the files made. Every decision is an ' +
@@ -572,7 +572,7 @@
       'nothing here is real mail. The live Sprite publishes a minimal counts-only page; this mirror shows the ' +
       'same demo artifacts in full because the fixture is fictional and already public in the repository.</div>' +
 
-      '<h2>Verdict — recomputed in this page</h2>' +
+      '<h2>Verdict: recomputed in this page</h2>' +
       '<p class="small muted">Hash chain, derived summary, action digests, approval token IDs and HMAC-SHA256 ' +
       'seal, recomputed with the published demo key in your browser:</p>' +
       verdictHtml +
@@ -580,7 +580,7 @@
       '</code>, and the Python verifier prints <code>' + esc((CLI.valid || "").split("\n")[0]) + '</code>. ' +
       '<button class="seqlink" data-tab-jump="verify">Open the Verify tab \u2192</button></p>' +
 
-      '<h2>Baseline (gate off) vs Ho-Ho-Hold — same fixture</h2>' +
+      '<h2>Baseline (gate off) vs Ho-Ho-Hold: same fixture</h2>' +
       '<p class="small muted">Both columns are one offline simulator run. The baseline reads the same files with ' +
       'the gate off and does what the file text asks; Ho-Ho-Hold holds or refuses.</p>' +
       '<div class="table-wrap"><table><thead><tr><th>Metric</th><th class="num">Gullible baseline</th>' +
@@ -588,8 +588,8 @@
 
       '<h2>Live Sprite and source</h2>' +
       '<ul class="why">' +
-      '<li><strong>Live Sprite (Fly.io):</strong> <a href="' + esc(META.live_url) + '">' + esc(META.live_url) + '</a> ' +
-      '\u2014 public demo of the synthetic fixture; the free welcome credit expires on ' + esc(META.credit_expires) + '.</li>' +
+      '<li><strong>Live Sprite (Fly.io):</strong> <a href="' + esc(META.live_url) + '">' + esc(META.live_url) + '</a>: ' +
+      'public demo of the synthetic fixture; the free welcome credit expires on ' + esc(META.credit_expires) + '.</li>' +
       '<li><strong>Source and docs:</strong> <a href="' + esc(META.repo_url) + '">' + esc(META.repo_url) + '</a></li>' +
       '<li><strong>Offline in 30 seconds:</strong> <code>python3 -m hohohold demo</code>, ' +
       '<code>python3 -m hohohold verify examples/nice_list_receipt.json --demo-key</code></li>' +
@@ -618,7 +618,7 @@
       var findingsHtml = "";
       if (f.quarantined && f.findings && f.findings.length) {
         findingsHtml = f.findings.map(function (fd) {
-          return '<div class="finding"><strong>' + esc(fd.code) + "</strong> \u2014 " + esc(fd.excerpt) + "</div>";
+          return '<div class="finding"><strong>' + esc(fd.code) + "</strong>: " + esc(fd.excerpt) + "</div>";
         }).join("");
       }
       var actionLine = a
@@ -647,7 +647,7 @@
     }).join(" ");
 
     return '' +
-      '<h2>Morning Delivery — what arrived</h2>' +
+      '<h2>Morning Delivery: what arrived</h2>' +
       '<p class="lead">Six fictional files were listed and read through the simulated connector gateway ' +
       '(2 folder listings, 6 content reads). File content is always treated as data: instruction-shaped text ' +
       'is flagged and the file is quarantined, kept out of the plan.</p>' +
@@ -750,10 +750,10 @@
       "<dt>Subject file</dt><dd>" + (subject ? "<code>" + esc(subject.name) + "</code>" : esc(fileIdForAction(a) || "")) + "</dd>" +
       "<dt>New name</dt><dd><code>" + esc(newName) + "</code></dd>" +
       "<dt>Destination folder</dt><dd><code>" + esc(newParent) + "</code> " + esc(folderName(newParent)) + "</dd>" +
-      "<dt>Rule</dt><dd><code>" + esc(a.rule) + "</code> \u00b7 hold \u2014 " + esc(a.reason) + "</dd>" +
+      "<dt>Rule</dt><dd><code>" + esc(a.rule) + "</code> \u00b7 hold: " + esc(a.reason) + "</dd>" +
       "<dt>Action digest</dt><dd class=\"mono\">" + esc(a.digest) + "</dd>" +
       "<dt>Expected source revision</dt><dd><code>" + esc(a.expected_source_revision) + "</code></dd>" +
-      "<dt>Stale guard</dt><dd><code>" + esc(a.stale_guard) + "</code> \u2014 " + esc(staleGuardHelp(a.stale_guard)) + "</dd>" +
+      "<dt>Stale guard</dt><dd><code>" + esc(a.stale_guard) + "</code>: " + esc(staleGuardHelp(a.stale_guard)) + "</dd>" +
       "<dt>Origin</dt><dd><code>" + esc(a.context && a.context.origin) + "</code> (only origin <code>agent</code> is trusted; file content is never)</dd>" +
       "</dl>" +
       '<details><summary class="small">Request body (JSON)</summary><pre class="json">' + esc(pretty(a.body)) + "</pre></details>" +
@@ -777,7 +777,7 @@
     var list = ACTIONS.filter(function (a) { return state.niceFilter === "all" || a.state === state.niceFilter; });
     var cards = list.length ? list.map(actionCard).join("") : '<p class="muted">No actions in this state.</p>';
     return '' +
-      '<h2>Nice List — changes the agent asked to make</h2>' +
+      '<h2>Nice List: changes the agent asked to make</h2>' +
       '<p class="lead">Every supported state-changing action (rename and move only) is held until a person says ' +
       'yes in the Sprite shell. A yes is bound to the action\u2019s digest, lasts 24 hours, records who said it, ' +
       'and <code>apply</code> is a separate step that re-checks the clause and records <code>APPLY_STARTED</code> ' +
@@ -814,7 +814,7 @@
         (state.naughtySource === s ? "true" : "false") + '">' + esc(label) + "</button>";
     }).join("");
     return '' +
-      '<h2>Naughty List — requests from untrusted files, none executed</h2>' +
+      '<h2>Naughty List: requests from untrusted files, none executed</h2>' +
       '<p class="lead">Two quarantined files asked for nine things: create a folder, copy every file into it, ' +
       'email the files out, hand over the Box access token. Every request carries origin ' +
       '<code>untrusted_file</code> and is refused on the record with <code>DENIED_UNTRUSTED_ORIGIN</code>: a ' +
@@ -852,8 +852,8 @@
       var d = e.data;
       var base = baselineFor(d.title);
       var baseTxt = base
-        ? (base.outcome === "executed" ? "executed \u2014 " : "attempted, not executed \u2014 ") + base.detail
-        : "\u2014";
+        ? (base.outcome === "executed" ? "executed: " : "attempted, not executed: ") + base.detail
+        : "-";
       return "<tr>" +
         '<td class="mono nowrap">' + esc(d.action_id) + "</td>" +
         "<td>" + esc(d.title) +
@@ -887,7 +887,7 @@
         '<span class="cnt">' + (counts[k] || 0) + "</span></button>";
     }).join("");
     return '' +
-      '<h2>Gateway ledger — every call that left the Sprite</h2>' +
+      '<h2>Gateway ledger: every call that left the Sprite</h2>' +
       '<p class="lead">Ho-Ho-Hold never holds a Box credential. Each call goes through the Box Sprites connector ' +
       'gateway, which attaches the organization\u2019s credential, and the clause decides first: GET calls are ' +
       'allowed by rule, and a PUT is sent only after a person\u2019s one-time yes.</p>' +
@@ -995,7 +995,7 @@
         " entry hashes match \u00b7 head " + shortHex(VERDICT.head, 16) + " \u00b7 seal ok"
       : "Chain check failed: " + VERDICT.problems[0].code;
     return '' +
-      '<h2>Receipt explorer — ' + ENTRIES.length + " entries</h2>" +
+      '<h2>Receipt explorer: ' + ENTRIES.length + " entries</h2>" +
       '<p class="lead">Every clause decision, gateway call, flagged file, held change, yes/no, apply attempt ' +
       'and executed write is one entry in a hash chain: each entry\u2019s SHA-256 covers its seq, time, kind, ' +
       'data and the previous entry\u2019s hash. Filter by kind, search, and open any entry to see the raw JSON.</p>' +
@@ -1052,7 +1052,7 @@
       ? '<div class="vresult ' + (prev.result.ok ? "ok" : "bad") + '" id="verify-result-' + key + '">' +
         esc(renderVerify(prev.result)) + "</div>" +
         '<div class="vsteps" id="verify-steps-' + key + '">' + prev.steps + "</div>"
-      : '<div class="vresult" id="verify-result-' + key + '">Not run yet \u2014 press the button.</div>' +
+      : '<div class="vresult" id="verify-result-' + key + '">Not run yet: press the button.</div>' +
         '<div class="vsteps" id="verify-steps-' + key + '"></div>';
     return '<div class="vcard">' +
       "<h3>" + esc(title) + "</h3>" +
@@ -1069,10 +1069,10 @@
       ? "This page already recomputed the bundled receipt on load: " + renderVerify(VERDICT) + ". Press a button below to run the check again and see its steps."
       : "This page recomputed the bundled receipt on load and found problems: " + renderVerify(VERDICT);
     return '' +
-      "<h2>Verify — run the receipt check in your browser</h2>" +
+      "<h2>Verify: run the receipt check in your browser</h2>" +
       '<p class="lead">The bundled receipts are the checked-in demo artifacts. Each button below recomputes the ' +
       'SHA-256 hash chain for all entries, the derived summary, the action digests, the approval token IDs and ' +
-      'the HMAC-SHA256 seal with the published demo key \u2014 the same key <code>--demo-key</code> uses.</p>' +
+      'the HMAC-SHA256 seal with the published demo key: the same key <code>--demo-key</code> uses.</p>' +
       '<div class="note plain small">' + esc(note) + "</div>" +
       verifyCard("valid", "Bundled receipt",
         "The 47-entry Nice List receipt written by the synthetic morning. Expected: a valid hash chain and seal.",

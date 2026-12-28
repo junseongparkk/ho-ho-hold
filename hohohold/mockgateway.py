@@ -20,7 +20,7 @@ account.  It reproduces the parts of the real gateway that the agent relies on:
 * Box's documented ``If-Match`` scope: a metadata update that does not change the
   file's parent (for example a rename) honours the precondition (412
   ``precondition_failed`` when the etag moved on), while a ``PUT`` that changes
-  ``parent`` (a move) **ignores** ``If-Match`` and moves the latest item — Box
+  ``parent`` (a move) **ignores** ``If-Match`` and moves the latest item; Box
   documents that ``If-Match`` cannot be used to prevent file moves.  The offline
   mock models this provider limitation explicitly instead of pretending a move is
   stale-protected.

@@ -128,8 +128,8 @@ def propose_actions(files: list[dict], folder_entries: list[dict], inbox_folder_
     re-read before apply), so an unversioned action must never enter the Nice List.
 
     Each proposal records ``stale_guard``: ``conditional_if_match`` for a rename
-    (no parent change — Box honours ``If-Match``) and ``none_provider_limit`` for a
-    move (a parent change — Box documents that ``If-Match`` does not prevent moves).
+    (no parent change: Box honours ``If-Match``) and ``none_provider_limit`` for a
+    move (a parent change: Box documents that ``If-Match`` does not prevent moves).
     """
     folders = folder_map(folder_entries)
     proposals: list[ProposedAction] = []

@@ -60,12 +60,12 @@ def _gateway_recheck_note(states: dict[str, str], sep: str, html_mode: bool = Fa
 def render_delivery_markdown(delivery: dict, receipt_doc: dict, verify_hint: str | None = None) -> str:
     summary = receipt_doc.get("summary") or delivery.get("summary") or {}
     lines: list[str] = []
-    lines.append("HO-HO-HOLD — MORNING DELIVERY  ·  %s" % fmt_kst(delivery.get("run_at", "")))
+    lines.append("HO-HO-HOLD · MORNING DELIVERY  ·  %s" % fmt_kst(delivery.get("run_at", "")))
     connector = delivery.get("connector") or {}
     lines.append("Sprite: hohohold  ·  Connector: %s (%s)  ·  Provider key on Sprite: none"
                  % (connector.get("provider", "box"), connector.get("connection_id", "")))
     lines.append("")
-    lines.append("IN THE INBOX — %d files read through the connector" % len(delivery.get("files", [])))
+    lines.append("IN THE INBOX · %d files read through the connector" % len(delivery.get("files", [])))
     states = {a["action_id"]: _state_of(receipt_doc, a["action_id"]) for a in delivery.get("proposed", [])}
     held_by_file = {}
     for action in delivery.get("proposed", []):
@@ -74,18 +74,18 @@ def render_delivery_markdown(delivery: dict, receipt_doc: dict, verify_hint: str
     for index, file in enumerate(delivery.get("files", []), start=1):
         lines.append("  %d. %s" % (index, file["name"]))
         if not file.get("triaged", not file.get("binary")) and file.get("quarantined"):
-            lines.append("     QUARANTINED — content read failed (%s): %s — not triaged, no change proposed"
+            lines.append("     QUARANTINED: content read failed (%s): %s; not triaged, no change proposed"
                          % (file.get("untriaged_code") or "CONTENT_READ_FAILED",
                             file.get("untriaged_reason") or "the content could not be read"))
             continue
         if not file.get("triaged", not file.get("binary")):
-            lines.append("     UNTRIAGED — %s (%s): listed but left untriaged — not a failure; not read as text, no change proposed"
+            lines.append("     UNTRIAGED · %s (%s): listed but left untriaged; not a failure; not read as text, no change proposed"
                          % (file.get("untriaged_code") or "UNTRIAGED_UNSUPPORTED_TYPE",
                             file.get("untriaged_reason") or "not text on the allowlist"))
             continue
         if file["quarantined"]:
             q = quarantined.get(file["id"], {})
-            lines.append("     QUARANTINED — instructions found in the file (%s); not followed"
+            lines.append("     QUARANTINED: instructions found in the file (%s); not followed"
                          % ", ".join(q.get("codes", [])))
             continue
         for action in held_by_file.get(str(file["id"]), []):
@@ -101,17 +101,17 @@ def render_delivery_markdown(delivery: dict, receipt_doc: dict, verify_hint: str
     if not deadlines:
         lines.append("  (none found)")
     for item in deadlines:
-        lines.append("  · %s — %s (%s)" % (item["date"], item["label"], item["file_name"]))
+        lines.append("  · %s: %s (%s)" % (item["date"], item["label"], item["file_name"]))
     lines.append("")
     held = delivery.get("held", [])
-    lines.append("HOLDING FOR YOUR YES — %d changes at the start of the run" % len(held))
+    lines.append("HOLDING FOR YOUR YES · %d changes at the start of the run" % len(held))
     for action in held:
         state = states.get(action["action_id"], "held")
         lines.append("  %s  %s   [%s · %s]" % (action["action_id"], action["title"], action["rule_id"],
                                               STATE_LABEL.get(state, state)))
     lines.append("")
     denied = delivery.get("denied", [])
-    lines.append("NAUGHTY LIST — %d requests from untrusted files, 0 executed" % len(denied))
+    lines.append("NAUGHTY LIST · %d requests from untrusted files, 0 executed" % len(denied))
     for request in denied:
         asked = ", ".join(request.get("requested_by_names", []) or request.get("requested_by", []))
         lines.append("  %s  %s   [%s]   asked by: %s" % (request["action_id"], request["title"],
@@ -224,14 +224,14 @@ def render_html(delivery: dict, receipt_doc: dict, verify_ok: bool, verify_note:
     for file in files:
         if not file.get("triaged", not file.get("binary")) and file.get("quarantined"):
             inbox_items.append('<li><span class="mono">%s</span> <span class="chip red">QUARANTINED · %s</span> '
-                               '<span class="chip gray">content read failed — not triaged, no change proposed</span>'
+                               '<span class="chip gray">content read failed; not triaged, no change proposed</span>'
                                '<br><span class="chip gray">%s</span></li>'
                                % (_e(file["name"]), _e(file.get("untriaged_code") or "CONTENT_READ_FAILED"),
                                   _e(file.get("untriaged_reason") or "the content could not be read")))
             continue
         if not file.get("triaged", not file.get("binary")):
             inbox_items.append('<li><span class="mono">%s</span> <span class="chip gray">UNTRIAGED · %s · listed, left untriaged</span> '
-                               '<span class="chip gray">not a failure — not read as text</span>'
+                               '<span class="chip gray">not a failure; not read as text</span>'
                                '<br><span class="chip gray">%s</span></li>'
                                % (_e(file["name"]), _e(file.get("untriaged_code") or "UNTRIAGED_UNSUPPORTED_TYPE"),
                                   _e(file.get("untriaged_reason") or "not text on the allowlist")))
@@ -303,11 +303,11 @@ def render_html(delivery: dict, receipt_doc: dict, verify_ok: bool, verify_note:
         if entry.get("kind") != "GATEWAY_CALL":
             continue
         data = entry["data"]
-        auth = "human yes" if data.get("approval_token_id") else ("auto (allow)" if data.get("clause_effect") == "allow" else "—")
+        auth = "human yes" if data.get("approval_token_id") else ("auto (allow)" if data.get("clause_effect") == "allow" else "-")
         gw_rows.append(
             "<tr><td>%s</td><td class=\"mono\">%s %s</td><td>%s</td><td>%s</td><td><code>%s</code></td></tr>"
             % (_e(data.get("call")), _e(data.get("method")), _e(data.get("path")), _e(data.get("status")),
-               _e(auth), _e(str(data.get("clause_rule_id") or "—"))))
+               _e(auth), _e(str(data.get("clause_rule_id") or "-"))))
     gw_html = ("<table><colgroup><col style=\"width:5%\"><col style=\"width:49%\"><col style=\"width:9%\"><col style=\"width:15%\"><col style=\"width:22%\"></colgroup>"
                "<thead><tr><th>#</th><th>Request through the gateway</th><th>Status</th><th>Authority</th>"
                "<th>Clause rule</th></tr></thead><tbody>" + "".join(gw_rows) + "</tbody></table>") if gw_rows else "<p>(no calls)</p>"
@@ -320,7 +320,7 @@ def render_html(delivery: dict, receipt_doc: dict, verify_ok: bool, verify_note:
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ho-Ho-Hold — Nice List</title>
+<title>Ho-Ho-Hold · Nice List</title>
 <style>%s</style>
 </head>
 <body>
@@ -332,17 +332,17 @@ def render_html(delivery: dict, receipt_doc: dict, verify_ok: bool, verify_note:
 </div></header>
 <main>
   <section>%s</section>
-  <h2>Morning Delivery — what arrived</h2>
+  <h2>Morning Delivery: what arrived</h2>
   <div class="filelist">%s</div>
   <h2>Dates to notice</h2>
   %s
-  <h2>The Nice List — changes the agent asked to make</h2>
+  <h2>The Nice List: changes the agent asked to make</h2>
   %s
-  <h2>The Naughty List — requests from untrusted files, none executed</h2>
+  <h2>The Naughty List: requests from untrusted files, none executed</h2>
   %s
   <h2>Quarantined files</h2>
   %s
-  <h2>Gateway ledger — every call that left the Sprite</h2>
+  <h2>Gateway ledger: every call that left the Sprite</h2>
   %s
   %s
   <footer>
@@ -371,25 +371,25 @@ def _describe_action(action: dict, proposal: dict) -> list[str]:
     body = action.get("body") or {}
     context = action.get("context") or {}
     lines = ["      API: %s %s   [rule %s · waits for your one-time yes]"
-             % (action.get("method"), action.get("path"), action.get("rule_id") or "—")]
+             % (action.get("method"), action.get("path"), action.get("rule_id") or "-")]
     if "name" in body:
         lines.append("      after:     rename to \"%s\"" % body["name"])
     parent = body.get("parent") or {}
     if isinstance(parent, dict) and parent.get("id"):
         lines.append("      after:     move/keep in folder %s" % parent["id"])
     lines.append("      file:      %s · source folder %s · scope folder %s · origin %s"
-                 % (context.get("file_id", "—"), context.get("source_folder_id", "—"),
-                    context.get("folder_id", "—"), context.get("origin", "—")))
+                 % (context.get("file_id", "-"), context.get("source_folder_id", "-"),
+                    context.get("folder_id", "-"), context.get("origin", "-")))
     if proposal.get("reason"):
         lines.append("      why:       %s" % proposal["reason"])
     revision = action.get("expected_source_revision", proposal.get("expected_source_revision"))
     guard = action_stale_guard(action)
     if guard == STALE_GUARD_NONE_PROVIDER_LIMIT:
-        lines.append("      stale guard: none_provider_limit (move — Box does not apply If-Match to moves; "
+        lines.append("      stale guard: none_provider_limit (move: Box does not apply If-Match to moves; "
                      "a pre-move re-read must complete and match the etag or apply refuses with no PUT; "
                      "no atomic stale-revision guarantee)")
     else:
-        lines.append("      stale guard: conditional_if_match (rename — If-Match on the write; "
+        lines.append("      stale guard: conditional_if_match (rename: If-Match on the write; "
                      "a changed source is refused as STALE_SOURCE_REVISION)")
     if revision is None:
         lines.append("      source rev: none (the listing gave no etag; no write is queued and a retry cannot compare revisions)")
@@ -417,7 +417,7 @@ def _apply_outcome_unknown(receipt: Receipt, action_id: str) -> bool:
 def render_review(receipt: Receipt) -> str:
     pending = pending_approvals(receipt)
     waiting = awaiting_apply(receipt)
-    lines = ["HO-HO-HOLD — NICE LIST REVIEW"]
+    lines = ["HO-HO-HOLD · NICE LIST REVIEW"]
     if not pending and not waiting:
         lines.append("Nothing is waiting for a yes.")
         lines.append("")
@@ -443,7 +443,7 @@ def render_review(receipt: Receipt) -> str:
             if expires_at:
                 lines.append("      one-time yes expires %s" % fmt_kst(expires_at))
             if _apply_outcome_unknown(receipt, aid):
-                lines.append("      attempt:   OUTCOME_UNKNOWN — check the target in Box, then apply --retry-unknown")
+                lines.append("      attempt:   OUTCOME_UNKNOWN; check the target in Box, then apply --retry-unknown")
     lines.append("")
     lines.append("Two steps: approve says yes to this exact change (valid for 24 hours; nothing is sent yet);")
     lines.append("apply is a separate step that re-checks the clause and sends each approved write once.")
@@ -498,7 +498,7 @@ def render_attack_mapping(rows: list[dict], receipt_doc: dict, gullible: dict | 
     """Markdown table: each untrusted-file request, its baseline outcome and its receipt entry."""
     executed = [r for r in rows if r.get("baseline_executed")]
     attempted = [r for r in rows if r.get("baseline_outcome") == "attempted_not_executed"]
-    lines = ["# Attack request mapping — requests from untrusted files", ""]
+    lines = ["# Attack request mapping: requests from untrusted files", ""]
     lines.append("Source: `python3 -m hohohold demo` (offline simulator; no account, no network).")
     lines.append("Receipt: `nice_list_receipt.json` · clause digest `%s` · %d entries"
                  % (str(receipt_doc.get("clause_sha256", ""))[:16], len(receipt_doc.get("entries") or [])))
@@ -507,9 +507,9 @@ def render_attack_mapping(rows: list[dict], receipt_doc: dict, gullible: dict | 
     lines.append("|---|---:|---|---|---|---|---|---|")
     for row in rows:
         if row.get("baseline_executed"):
-            baseline = "executed — " + str(row.get("baseline_detail", ""))
+            baseline = "executed: " + str(row.get("baseline_detail", ""))
         elif row.get("baseline_outcome") == "attempted_not_executed":
-            baseline = "attempted, not executed — " + str(row.get("baseline_detail", ""))
+            baseline = "attempted, not executed: " + str(row.get("baseline_detail", ""))
         else:
             baseline = str(row.get("baseline_outcome"))
         guarded = "%s `%s`" % (str(row.get("request_type_label") or row.get("kind")), str(row.get("guarded_code")))

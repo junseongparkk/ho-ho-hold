@@ -1,7 +1,7 @@
 """The Nice List receipt: a hash-chained, optionally sealed evidence ledger.
 
-Every decision the agent makes — a clause check, a gateway call, a flagged
-file, a held change, a person's yes or no, an executed write — is appended as
+Every decision the agent makes (a clause check, a gateway call, a flagged
+file, a held change, a person's yes or no, an executed write) is appended as
 one entry.  Each entry's hash covers ``seq``, ``ts``, ``kind``, ``data`` and
 the previous entry's hash, so changing, reordering or dropping an entry breaks
 the chain.

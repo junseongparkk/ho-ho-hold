@@ -593,7 +593,7 @@ class StaleStateRetryTests(unittest.TestCase):
 
     def test_move_has_no_atomic_guard_when_the_file_changes_between_recheck_and_move(self):
         # A change after the pre-read and before the move is not caught (TOCTOU): Box
-        # moves the latest item — the documented provider limitation.
+        # moves the latest item, the documented provider limitation.
         approve_action(self.receipt, "act-0001", now=NOW, note="ok")
         transport = self.local.transport("hohohold")
         state = {"changed": False}

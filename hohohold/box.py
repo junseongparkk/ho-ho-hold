@@ -74,10 +74,10 @@ def update_body(name: str | None = None, parent_id: str | None = None) -> dict:
 def stale_guard_for_body(body, source_folder_id: str | None = None) -> str:
     """The stale-revision guarantee a write with this body has on Box.
 
-    * ``conditional_if_match`` — a rename (no parent change): Box honours
+    * ``conditional_if_match`` (a rename, no parent change): Box honours
       ``If-Match`` for supported file metadata updates, so a stale source is
       refused with 412 (``STALE_SOURCE_REVISION``).
-    * ``none_provider_limit`` — a move (``parent`` changes): Box documents that
+    * ``none_provider_limit`` (a move, ``parent`` changes): Box documents that
       ``If-Match`` does not prevent file moves and moves the latest item, so
       there is no atomic stale-revision guarantee.  The move stays human-approved
       and digest-bound; it is re-read right before it is sent and refused (no PUT)

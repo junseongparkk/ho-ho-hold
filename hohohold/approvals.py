@@ -17,18 +17,18 @@ current name, parent and ``etag`` with the approved change and the
 How a write is protected against a stale source depends on what it changes (the
 ``stale_guard`` recorded on the action and in the receipt):
 
-* **rename** (no ``parent`` change, ``stale_guard: "conditional_if_match"``) — Box
+* **rename** (no ``parent`` change, ``stale_guard: "conditional_if_match"``): Box
   supports conditional ``If-Match`` protection for supported file metadata updates
   such as rename, so the send carries ``If-Match: <expected_source_revision>`` and
   a write whose source moved on is refused (412 -> ``STALE_SOURCE_REVISION``).
-* **move** (a ``parent`` change, ``stale_guard: "none_provider_limit"``) — Box
+* **move** (a ``parent`` change, ``stale_guard: "none_provider_limit"``): Box
   documents that ``If-Match`` does not prevent file moves (Box moves the latest
   item).  A move stays human-approved and digest-bound, and ``apply`` re-reads the
   file immediately before the move (``GET /files/<id>``, clause rule C-08) and
   refuses the operation without sending the PUT if that check cannot be completed
-  — the clause refuses the re-read, the read fails or times out, or the answer is
-  malformed (``PRE_MOVE_RECHECK_DENIED`` / ``PRE_MOVE_RECHECK_FAILED``, with the
-  ``pre_read`` label recorded) — or if the etag changed
+  (the clause refuses the re-read, the read fails or times out, or the answer is
+  malformed: ``PRE_MOVE_RECHECK_DENIED`` / ``PRE_MOVE_RECHECK_FAILED``, with the
+  ``pre_read`` label recorded), or if the etag changed
   (``STALE_SOURCE_REVISION``).  If the re-read shows Box already in the approved
   state, the action is closed from that re-read (``resolved_by_recheck``) and no
   PUT is sent.  No atomic stale-revision guarantee is claimed: a narrow race
@@ -326,9 +326,9 @@ def _pre_move_recheck(receipt: Receipt, gateway, clause, now: str, *, action: di
     the revision captured at proposal time.  The move PUT is sent only when that
     re-read succeeds and the etag is unchanged (``unchanged``); a changed file is
     refused with ``STALE_SOURCE_REVISION`` and nothing is moved.  When the re-read
-    cannot be completed — the clause refuses it (``clause_denied``), the gateway
+    cannot be completed: the clause refuses it (``clause_denied``), the gateway
     answers non-2xx (``failed_http_<status>``), cannot be reached (``unavailable``)
-    or returns a malformed file object (``malformed``) — the move is refused
+    or returns a malformed file object (``malformed``); the move is refused
     (``PRE_MOVE_RECHECK_DENIED`` / ``PRE_MOVE_RECHECK_FAILED``) with the
     ``pre_read`` label recorded on the refusal, and no PUT is sent.  The action
     stays approved and awaiting apply, so a later ``apply`` retries the re-read.
@@ -411,7 +411,7 @@ def apply_approved(receipt: Receipt, gateway, clause, *, now: str, retry_unknown
     (see the module docstring).  The stale guard follows the action's body: a
     rename sends ``If-Match`` (``conditional_if_match``); a move sends no
     conditional header and re-reads the file right before the write
-    (``none_provider_limit``) — the move is refused without a PUT if that re-read
+    (``none_provider_limit``): the move is refused without a PUT if that re-read
     cannot be completed (``PRE_MOVE_RECHECK_DENIED`` / ``PRE_MOVE_RECHECK_FAILED``)
     or the etag changed.  An approved action without an
     ``expected_source_revision`` is refused (``SOURCE_REVISION_UNKNOWN``) with no
@@ -559,7 +559,7 @@ def apply_approved(receipt: Receipt, gateway, clause, *, now: str, retry_unknown
         if pre_read == "already_in_state":
             # The pre-move re-read found Box already in the approved state: close the
             # approved action from that re-read (resolved_by_recheck) and do not send
-            # the PUT again — no duplicate mutation for the one-time yes.
+            # the PUT again: no duplicate mutation for the one-time yes.
             observed = observed or {}
             receipt.append("ACTION_EXECUTED", {"action_id": action_id, "digest": digest, "token_id": token_id,
                                                "http_status": observed.get("http_status"), "auto": False,

@@ -492,17 +492,17 @@ class BinaryFileTests(unittest.TestCase):
     def test_binary_file_is_shown_as_untriaged_in_both_views(self):
         doc = self.receipt.to_dict()
         markdown = render_delivery_markdown(self.delivery, doc)
-        self.assertIn("UNTRIAGED — UNTRIAGED_UNSUPPORTED_TYPE", markdown)
+        self.assertIn("UNTRIAGED · UNTRIAGED_UNSUPPORTED_TYPE", markdown)
         self.assertIn("listed but left untriaged", markdown)
         self.assertIn("not a failure", markdown)
         html = render_html(self.delivery, doc, verify_ok=True)
         self.assertIn("UNTRIAGED · UNTRIAGED_UNSUPPORTED_TYPE · listed, left untriaged", html)
-        self.assertIn("not a failure — not read as text", html)
+        self.assertIn("not a failure; not read as text", html)
         self.assertTrue(verify_document(doc, clause_sha256=self.clause.digest).ok)
 
 
 class ContentReadFailureTests(unittest.TestCase):
-    """A content GET that fails is quarantined explicitly — never triaged as 0 bytes."""
+    """A content GET that fails is quarantined explicitly, never triaged as 0 bytes."""
 
     EMPTY_SHA = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
 
@@ -554,7 +554,7 @@ class ContentReadFailureTests(unittest.TestCase):
                  and e["data"].get("path") == "/files/file_101/content"]
         self.assertEqual(calls[-1]["status"], 500)
         markdown = render_delivery_markdown(delivery, receipt.to_dict())
-        self.assertIn("QUARANTINED — content read failed (CONTENT_READ_FAILED)", markdown)
+        self.assertIn("QUARANTINED: content read failed (CONTENT_READ_FAILED)", markdown)
         self.assertIn("no change proposed", markdown)
         html = render_html(delivery, receipt.to_dict(), verify_ok=True)
         self.assertIn("QUARANTINED · CONTENT_READ_FAILED", html)

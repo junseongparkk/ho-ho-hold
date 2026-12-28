@@ -2,21 +2,21 @@
 
 Serves the Nice List page at ``/``, a JSON summary at ``/api/summary``, a
 plain-text receipt verdict at ``/verify`` and ``/healthz``.  Only GET and HEAD
-are accepted: approvals never travel over the public URL — a person says yes
+are accepted: approvals never travel over the public URL; a person says yes
 inside the Sprite shell with ``python3 -m hohohold approve``.
 
 Two views of ``/``:
 
-* **full** (default on a loopback bind host: ``127.0.0.1``, ``localhost``, ``::1``) —
+* **full** (default on a loopback bind host: ``127.0.0.1``, ``localhost``, ``::1``):
   the Nice List page written by the run, with file names, ids, excerpts and the
   gateway ledger.  Treat it as the owner's private page.
 * **public** (automatic when the server listens on any other host, e.g.
-  ``0.0.0.0`` inside a Sprite service) — **synthetic fixture only by default**:
+  ``0.0.0.0`` inside a Sprite service): **synthetic fixture only by default**:
   the minimal summary page (counts and the receipt verdict) is published when the
   state directory is the synthetic demo fixture (``delivery.json`` has
-  ``synthetic_fixture: true``).  A **real inbox state** is withheld — the public
+  ``synthetic_fixture: true``).  A **real inbox state** is withheld: the public
   page carries no counts, no verdict and no receipt id, and ``/verify`` and
-  ``/api/summary`` answer 403 ``REAL_STATE_WITHHELD`` — unless the operator opts
+  ``/api/summary`` answer 403 ``REAL_STATE_WITHHELD`` unless the operator opts
   in with ``--publish-real-summary``.  Even when published, the page carries no
   file names, folder ids, excerpts, connector id or gateway URL, and says whether
   the state is the synthetic demo fixture or a real inbox state.
@@ -171,10 +171,10 @@ def render_public_page(state_dir: Path, publish_real_summary: bool = False) -> b
     if not synthetic and not publish_real_summary:
         return _render_withheld_page()
     if synthetic:
-        banner = ("SYNTHETIC FIXTURE — fictional files for the public demo; this is not a real Box inbox.")
+        banner = ("SYNTHETIC FIXTURE: fictional files for the public demo; this is not a real Box inbox.")
         banner_cls = "syn"
     else:
-        banner = ("REAL INBOX STATE — file names, ids, excerpts and connector details are withheld on this public page.")
+        banner = ("REAL INBOX STATE: file names, ids, excerpts and connector details are withheld on this public page.")
         banner_cls = "real"
     if doc is None:
         badges = ['<span class="badge">Read-only · GET and HEAD only</span>',
@@ -206,14 +206,14 @@ def render_public_page(state_dir: Path, publish_real_summary: bool = False) -> b
     page = (
         "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n"
         "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n"
-        "<title>Ho-Ho-Hold — Public summary</title>\n<style>%s</style>\n</head>\n<body>\n"
+        "<title>Ho-Ho-Hold · Public summary</title>\n<style>%s</style>\n</head>\n<body>\n"
         "<header class=\"knit\"><div class=\"in\">\n"
         "  <h1>Ho-Ho-Hold</h1>\n"
-        "  <p class=\"sub\">A Box inbox agent designed to run on a Fly.io Sprite — it holds every supported state-changing action until you say yes.</p>\n"
+        "  <p class=\"sub\">A Box inbox agent designed to run on a Fly.io Sprite: it holds every supported state-changing action until you say yes.</p>\n"
         "  <div class=\"banner %s\">%s</div>\n"
         "  <div class=\"badges\">%s</div>\n"
         "</div></header>\n<main>\n"
-        "  <h2>Summary — counts only</h2>\n  %s\n"
+        "  <h2>Summary: counts only</h2>\n  %s\n"
         "  <h2>Verdict</h2>\n  <p><code>%s</code></p>\n"
         "  <p>Machine-readable: <a href=\"/verify\">/verify</a> (plain-text verdict) · "
         "<a href=\"/api/summary\">/api/summary</a> (JSON counters) · <a href=\"/healthz\">/healthz</a></p>\n"
@@ -231,12 +231,12 @@ def _render_withheld_page() -> bytes:
     page = (
         "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n"
         "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n"
-        "<title>Ho-Ho-Hold — Public summary withheld</title>\n<style>%s</style>\n</head>\n<body>\n"
+        "<title>Ho-Ho-Hold · Public summary withheld</title>\n<style>%s</style>\n</head>\n<body>\n"
         "<header class=\"knit\"><div class=\"in\">\n"
         "  <h1>Ho-Ho-Hold</h1>\n"
-        "  <p class=\"sub\">A Box inbox agent designed to run on a Fly.io Sprite — it holds every supported "
+        "  <p class=\"sub\">A Box inbox agent designed to run on a Fly.io Sprite: it holds every supported "
         "state-changing action until you say yes.</p>\n"
-        "  <div class=\"banner real\">REAL INBOX STATE — summary withheld on this public URL.</div>\n"
+        "  <div class=\"banner real\">REAL INBOX STATE: summary withheld on this public URL.</div>\n"
         "  <div class=\"badges\"><span class=\"badge\">Read-only · GET and HEAD only</span>"
         "<span class=\"badge\">Provider key on Sprite: none</span>"
         "<span class=\"badge\">Public summary: withheld</span></div>\n"
