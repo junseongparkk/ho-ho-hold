@@ -17,7 +17,7 @@
   --radius:12px;
   --ease-out-expo:cubic-bezier(0.22,1,0.36,1);
   --ease-spring:cubic-bezier(0.34,1.32,0.64,1);
-  --holiday:linear-gradient(90deg,#4f46e5 0%,#6366f1 18%,#8b5cf6 38%,#a855f7 56%,#c084fc 74%,#ec4899 88%,#4f46e5 100%);
+  --holiday:linear-gradient(90deg,#0969da 0%,#10b981 18%,#f59e0b 36%,#f43f5e 54%,#a855f7 72%,#6366f1 88%,#0969da 100%);
   --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono","Noto Sans Mono CJK KR",monospace;
   --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helvetica,Arial,sans-serif;
 }
@@ -46,16 +46,18 @@ main:focus{outline:none}
 .brand-name{font-weight:800;font-size:15px;letter-spacing:-.02em;white-space:nowrap}
 .brand-sub{font-size:12.5px;color:var(--muted);padding-left:10px;border-left:1px solid var(--line);white-space:nowrap}
 
-/* ---------- white hero with left-to-right luminous purple aurora mesh ---------- */
+/* ---------- white hero with vibrant multi-color left-to-right aurora mesh ---------- */
 .knit{position:relative;overflow:hidden;
   background-color:#fff;
   background-image:
-    linear-gradient(90deg, rgba(79,70,229,.11) 0%, rgba(139,92,246,.13) 42%, rgba(192,132,252,.12) 72%, rgba(236,72,153,.09) 100%),
-    radial-gradient(58% 92% at calc(12% + var(--hp,0) * 20%) 25%, rgba(99,102,241,.17) 0%, rgba(99,102,241,0) 66%),
-    radial-gradient(54% 88% at calc(58% + var(--hp,0) * 14%) 85%, rgba(168,85,247,.16) 0%, rgba(168,85,247,0) 65%),
-    radial-gradient(46% 78% at calc(92% - var(--hp,0) * 18%) 20%, rgba(236,72,153,.13) 0%, rgba(236,72,153,0) 64%),
-    radial-gradient(circle at center, rgba(99,102,241,.07) 1px, transparent 1px);
-  background-size:auto,auto,auto,auto,24px 24px}
+    linear-gradient(90deg, rgba(9,105,218,.12) 0%, rgba(16,185,129,.12) 24%, rgba(245,158,11,.10) 46%, rgba(244,63,94,.11) 68%, rgba(168,85,247,.14) 86%, rgba(99,102,241,.12) 100%),
+    radial-gradient(54% 92% at calc(10% + var(--hp,0) * 18%) 22%, rgba(9,105,218,.20) 0%, rgba(9,105,218,0) 64%),
+    radial-gradient(50% 86% at calc(32% + var(--hp,0) * 12%) 90%, rgba(16,185,129,.18) 0%, rgba(16,185,129,0) 62%),
+    radial-gradient(46% 80% at calc(56% - var(--hp,0) * 10%) 16%, rgba(245,158,11,.15) 0%, rgba(245,158,11,0) 62%),
+    radial-gradient(48% 82% at calc(76% - var(--hp,0) * 14%) 88%, rgba(244,63,94,.16) 0%, rgba(244,63,94,0) 64%),
+    radial-gradient(50% 86% at calc(92% - var(--hp,0) * 16%) 24%, rgba(168,85,247,.20) 0%, rgba(168,85,247,0) 64%),
+    radial-gradient(circle at center, rgba(31,35,40,.065) 1px, transparent 1px);
+  background-size:auto,auto,auto,auto,auto,auto,24px 24px}
 .knit-in{position:relative;z-index:1;max-width:1120px;margin:0 auto;padding:24px 24px 20px;text-align:center;
   transform:translate3d(0,calc(var(--hp,0) * 14px),0);
   opacity:calc(1 - var(--hp,0) * .16)}
