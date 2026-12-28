@@ -4,8 +4,8 @@ What this package does not cover, and what has not been run live.
 
 ## Evidence boundary: offline simulator vs live run
 
-Every number shown in the demo and in the brief — including
-`provider credential bytes on the Sprite = 0` and `leaked = 0` — comes from the
+Every number shown in the demo and in the brief (including
+`provider credential bytes on the Sprite = 0` and `leaked = 0`) comes from the
 **offline simulator** (`mockgateway.LocalGateway`), run with no Box account, no
 Fly.io Sprite and no network. In the simulator the synthetic Box credential lives
 on the gateway object and the Sprite-side client holds none; this exercises the
@@ -79,7 +79,7 @@ Box:
   least-privilege; the Candy Clause and the person's yes are controls on top of that
   grant. If the Sprite process itself were compromised, the gateway would still
   forward within the account-wide permission.
-- **Text only, by a conservative allowlist — not a byte guess.** A file is triaged
+- **Text only, by a conservative allowlist, not a byte guess.** A file is triaged
   only when its extension is on the text allowlist (`.txt`, `.md`, `.csv`, `.json`,
   `.log`, `.yaml`, `.toml`, `.eml` and a few similar text types), any media type the
   listing carries is on the text allowlist too, the bytes carry no binary signature
@@ -104,13 +104,13 @@ Box:
   bodies have their own smaller cap of 64 KiB. Uploads 50 MiB. A
   personal text inbox fits; binary formats should be converted or stored as text
   first.
-- **No upload proposal exists.** The planner proposes `tidy_file` actions only —
+- **No upload proposal exists.** The planner proposes `tidy_file` actions only:
   rename and/or move, sent as `PUT /files/<id>`. The `POST /files/content` upload
   rule (`C-05`) is policy for the baseline and for a future planner; neither the
   agent nor the approval queue ever builds an upload action.
 - One inbox folder per run (plus the root listing to resolve destination folders).
   The destination folders must exist; the agent does not create them on its own
-  (creating a folder is a `hold` rule, so it only happens after a yes — the planner
+  (creating a folder is a `hold` rule, so it only happens after a yes; the planner
   currently proposes no folder creation).
 - Triage rules are simple and readable: a date prefix from the name or text, and a
   keyword-to-folder map (*Receipts*, *Legal*, *Nice Lists*). A mis-classification is
@@ -122,12 +122,12 @@ Box:
   signature and has no timestamp anchor.** The chain gives offline-checkable
   integrity / tamper evidence; the HMAC seal gives shared-key authenticity (the key
   holder tagged this head hash) and its assurance depends on how the seal key is
-  held and used — it is not an independent proof that the events happened in Box or
+  held and used; it is not an independent proof that the events happened in Box or
   that the seal was made in real time. A stronger proof would need the key separated
   from the event producer (a signing service, HSM/KMS) or an append-only external
   anchor; neither is built here (follow-up work, see `docs/trust-model.md` §3).
   Without the seal key, someone who can rewrite the file can rebuild a
-  self-consistent chain — `verify` will still catch
+  self-consistent chain; `verify` will still catch
   simple edits (hash mismatch, summary mismatch, action digest mismatch), and the
   seal catches re-chaining and truncation only for a verifier that holds the key.
   How the key is held and who computes the seal is set out in
@@ -138,14 +138,14 @@ Box:
   the chain and the seal; `receipt_id` is bound to approvals through the recomputed
   token derivation (`TOKEN_DERIVATION_MISMATCH`). To rotate the key, generate a new
   random key, seal a copy (or export it for the next command) and keep the old key in
-  an archive — a receipt sealed with the old key verifies only with that old key.
+  an archive; a receipt sealed with the old key verifies only with that old key.
 - **Approver identity is self-asserted.** `approve` / `decline` record `approver`,
   `approver_source` (`flag` / `env` / `os-user` / `default`), `channel: sprite-shell`,
   timestamps, action id, token id, `expires_at` and `result`. That is accountability
   metadata, not authentication: anyone who can run the CLI can pass any `--approver`
   label. The `token_id` is a deterministic **approval token ID** (an identifier
   derived from the receipt id, action id, action digest and approval index), not a
-  secret bearer token — possession of the string grants nothing; the control is the
+  secret bearer token; possession of the string grants nothing; the control is the
   recorded approval, the single-use check, the clause re-check and shell access. Real access control is the Fly.io account and who can reach the Sprite
   shell; set `HOHOHOLD_APPROVER` per person or pass `--approver` so receipts say who
   said yes.
@@ -161,11 +161,11 @@ Box:
   `--publish-real-summary` is the explicit opt-in to publish real-state counts (put
   access control in front); `--full-page` on a non-loopback host starts only when
   `delivery.json` marks the state `synthetic_fixture: true` (refused at startup
-  otherwise, rechecked per request — 403 `REAL_STATE_WITHHELD` if the state turns
+  otherwise, rechecked per request; 403 `REAL_STATE_WITHHELD` if the state turns
   real). Even counts are metadata. See
   `docs/dashboard-and-privacy.md`.
 - **Untriaged is not a failure.** A file off the text allowlist is listed by name and
-  left untriaged (`UNTRIAGED_UNSUPPORTED_TYPE`, with the reason) — the morning view
+  left untriaged (`UNTRIAGED_UNSUPPORTED_TYPE`, with the reason); the morning view
   says “not a failure; not read as text, no change proposed” so it is not confused
   with a read or processing error; no content is guessed from it. Its body was
   fetched to classify and hash it (not decoded as text).
@@ -175,15 +175,15 @@ Box:
   response cap or the 8 MiB triage limit (`CONTENT_TOO_LARGE`) leaves the file
   quarantined (`triaged: false`, `quarantined: true`, `content_read_succeeded: false`,
   no sha256) with a `CONTENT_READ_FAILED` receipt entry and **no rename/move
-  proposal** — it is excluded from deadline extraction and the planner and is never
+  proposal**; it is excluded from deadline extraction and the planner and is never
   hashed as empty bytes. A genuine 0-byte text file downloaded with 200 OK is still
   triaged normally.
 - `doctor` scans the environment for provider credential names. It cannot see
-  credentials stored elsewhere on the Sprite (files, shell history) — use the
+  credentials stored elsewhere on the Sprite (files, shell history); use the
   connector instead of storing keys anywhere on the Sprite.
 - **The state lock is an advisory `flock` on the state directory** (`fcntl`): it
   serialises the CLI commands on the same state directory and the same host and
-  filesystem — not across hosts, not across separate state directories, and not
+  filesystem, not across hosts, not across separate state directories, and not
   against a process that ignores the lock. The operating system releases it when a
   process dies (covered by a test). It is not a distributed lock and does not by
   itself order writes on the provider side.
@@ -203,7 +203,7 @@ Box:
   changed in between, or no revision was recorded → refused with
   `STALE_SOURCE_REVISION` / `SOURCE_REVISION_UNKNOWN` and a fresh Morning Delivery
   plus a new approval is needed.
-- **Stale-revision guarantee depends on the write — the `stale_guard` label.** A
+- **Stale-revision guarantee depends on the write: the `stale_guard` label.** A
   **rename** (no parent change, `stale_guard: conditional_if_match`) is sent as a
   conditional `PUT` with `If-Match: <expected_source_revision>` (`STALE_SOURCE_REVISION`
   on a 412). A **move** (a change of `parent`, including a rename + move,
@@ -212,7 +212,7 @@ Box:
   move stays human-approved and digest-bound, and `apply` re-reads the file right
   before the move (`GET /files/<id>`, purpose `recheck_pre_move:<action-id>`,
   `pre_read` on `APPLY_STARTED`) and refuses if
-  the etag changed — but a change between that re-read and the move is not caught
+  the etag changed; but a change between that re-read and the move is not caught
   (TOCTOU), the move sends no `If-Match`, and the offline mock models this provider
   limitation explicitly (a move `PUT` ignores `If-Match`). The move `PUT` is sent
   only when the pre-move re-read succeeds and the etag is unchanged; if the re-read
@@ -221,7 +221,7 @@ Box:
   clause refuses (`clause_denied`) or that fails (`failed_http_<status>`,
   `unavailable`, `malformed`) refuses the move fail-closed
   (`PRE_MOVE_RECHECK_DENIED` / `PRE_MOVE_RECHECK_FAILED`, with the `pre_read` label on
-  the refusal) and sends no PUT — the action stays awaiting apply, so a later `apply`
+  the refusal) and sends no PUT; the action stays awaiting apply, so a later `apply`
   retries the re-read.
   An approved action whose proposal has no `expected_source_revision` is refused with
   `SOURCE_REVISION_UNKNOWN` before `APPLY_STARTED` and sends nothing.

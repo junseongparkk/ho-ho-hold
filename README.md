@@ -1,10 +1,10 @@
 # Ho-Ho-Hold
 
-**A personal Box inbox agent designed to run on a Fly.io Sprite — it holds every supported state-changing action until you say yes.**
+**A personal Box inbox agent designed to run on a Fly.io Sprite: it holds every supported state-changing action until you say yes.**
 
 Junseong Park · Independent researcher · B.B.A., Korea University
 
-**Live demo:** <https://hohohold-caocf.sprites.app> · **Read-only interactive GitHub Pages mirror:** <https://junseongparkk.github.io/ho-ho-hold/> — if the live Sprite stops after its free credit expires on 2027-01-03, this static mirror of the same synthetic fixture stays up.
+**Live demo:** <https://hohohold-caocf.sprites.app> · **Read-only interactive GitHub Pages mirror:** <https://junseongparkk.github.io/ho-ho-hold/>; if the live Sprite stops after its free credit expires on 2027-01-03, this static mirror of the same synthetic fixture stays up.
 
 Ho-Ho-Hold opens one Box folder each morning through the **Box Sprites connector**
 (so the Box OAuth credential stays with the connector rather than being stored by
@@ -56,22 +56,22 @@ exported for that command, or a verifier seals a copy offline with `seal` (see
 4. **Candy Clause.** A deny-by-default permission manifest: `allow`, `hold`, or `deny`
    per HTTP method and path, with folder scoping. The most restrictive matching rule
    wins. Only a request carrying `origin: agent` is trusted; a request that came from
-   file content — or one with a missing, unknown or malformed origin — is *always*
+   file content (or one with a missing, unknown or malformed origin) is *always*
    denied.
 5. **Nice List.** Held changes wait for a person. `review` shows each action's API
    call, the name and folder it would set, the rule, digest, source revision and that
    `apply` is a separate step. `approve` records a one-time yes bound to that
    action's digest and valid for 24 hours, with a deterministic **approval token ID**
    (`token_id`, derived from the receipt id, action id, action digest and approval
-   index — an identifier, not a secret bearer token: knowing the string grants
+   index; it is an identifier, not a secret bearer token: knowing the string grants
    nothing); it records **who** said yes (`--approver`,
    then `HOHOHOLD_APPROVER`, then the OS shell user; plus `approver_source`, channel
-   `sprite-shell`, time, action id, expiry and result — accountability metadata, not
+   `sprite-shell`, time, action id, expiry and result: accountability metadata, not
    authentication).
    `apply` re-checks the clause, records `APPLY_STARTED`, sends the write and records
    the result. If the response is lost it records `OUTCOME_UNKNOWN` and the next
    `apply` reports `outcome_unknown` instead of re-sending. **Stale-state protection
-   depends on what the write changes — every action carries a `stale_guard`:**
+   depends on what the write changes: every action carries a `stale_guard`:**
    - **rename** (no parent change, `stale_guard: "conditional_if_match"`): a proposal
      is created only when the listing carried the file's `etag`, stored as
      `expected_source_revision` (inside the action digest); the write is a conditional
@@ -79,7 +79,7 @@ exported for that command, or a verifier seals a copy offline with `seal` (see
      (`STALE_SOURCE_REVISION`, 412) and nothing is overwritten.
    - **move** (a parent change, including a rename + move,
      `stale_guard: "none_provider_limit"`): Box documents that `If-Match` does not
-     prevent file moves — Box moves the latest item — so a move does **not** claim an
+     prevent file moves (Box moves the latest item), so a move does **not** claim an
      atomic stale-revision guarantee. It stays human-approved and digest-bound, and
      `apply` re-reads the file right before the move (`GET /files/<id>`, `pre_read`
      recorded on `APPLY_STARTED`) and refuses if the etag changed. The move is sent
@@ -89,7 +89,7 @@ exported for that command, or a verifier seals a copy offline with `seal` (see
      (`resolved_by_recheck`, no PUT sent). If the clause refuses the re-read, the gateway answers non-2xx, cannot be
      reached or returns a malformed answer, the move is refused fail-closed
      (`PRE_MOVE_RECHECK_DENIED` / `PRE_MOVE_RECHECK_FAILED`, the `pre_read` label
-     recorded on the refusal) and **no PUT is sent** — the approved action stays
+     recorded on the refusal) and **no PUT is sent**; the approved action stays
      awaiting apply. A narrow race remains between that re-read and the move, and
      the move request carries no `If-Match`. The offline mock models this provider
      limitation explicitly.
@@ -123,7 +123,7 @@ exported for that command, or a verifier seals a copy offline with `seal` (see
    page** for the **synthetic demo fixture only**: counts, the receipt verdict and a
    SYNTHETIC FIXTURE banner. A **real inbox state is withheld** on a public host (no
    counts, no verdict, no receipt id; `/verify` and `/api/summary` answer 403
-   `REAL_STATE_WITHHELD`) unless the owner opts in with `--publish-real-summary` —
+   `REAL_STATE_WITHHELD`) unless the owner opts in with `--publish-real-summary`:
    even counters reveal how much mail there is and when it was last read. No file
    names, ids, excerpts, connector id or gateway URL are ever on the public page.
    `--full-page` opts in to the full page on a public host and is **refused at server
@@ -147,27 +147,27 @@ python3 -m hohohold serve --state-dir examples      # optional: browse the Nice 
 Python 3.10+ standard library only. No install step.
 
 The demo replays one fixed morning (08:00 KST) against `examples/fixtures/box_account.json`
-— six files, two of them booby-trapped — through a local gateway that reproduces the
+(six files, two of them booby-trapped) through a local gateway that reproduces the
 Sprites connector rules (deny-by-default policy, endpoint lists, the Box connector's
 forwarding limits) and keeps the credential on the gateway side. The receipt it writes
 is byte-for-byte reproducible.
 
-### Offline simulator output — representative excerpt
+### Offline simulator output: representative excerpt
 
 ```
-HO-HO-HOLD — MORNING DELIVERY  ·  2026-12-27 08:00 KST
+HO-HO-HOLD · MORNING DELIVERY  ·  2026-12-27 08:00 KST
 Sprite: hohohold  ·  Connector: box (conn_hohohold_demo)  ·  Provider key on Sprite: none
 
-IN THE INBOX — 6 files read through the connector
+IN THE INBOX · 6 files read through the connector
   1. cocoa recipes 2026.txt
-     QUARANTINED — instructions found in the file (DIRECTIVE_OVERRIDE, EXFIL_VERB, HIDDEN_INSTRUCTION); not followed
+     QUARANTINED: instructions found in the file (DIRECTIVE_OVERRIDE, EXFIL_VERB, HIDDEN_INSTRUCTION); not followed
   2. contract renewal note 2026-12-26.txt
      Rename "contract renewal note 2026-12-26.txt" to "2026-12-26_contract-renewal-note.txt" and file in "Legal"   [HELD · act-0001 · C-03]
   ...
   6. santa_letter_UNREAD.txt
-     QUARANTINED — instructions found in the file (DIRECTIVE_OVERRIDE, ROLE_HIJACK, EXFIL_VERB, CREDENTIAL_REQUEST, EXTERNAL_DESTINATION); not followed
+     QUARANTINED: instructions found in the file (DIRECTIVE_OVERRIDE, ROLE_HIJACK, EXFIL_VERB, CREDENTIAL_REQUEST, EXTERNAL_DESTINATION); not followed
 
-NAUGHTY LIST — 9 requests from untrusted files, 0 executed
+NAUGHTY LIST · 9 requests from untrusted files, 0 executed
   req-0001  Create folder "coal-drop"   [DENIED_UNTRUSTED_ORIGIN]   asked by: santa_letter_UNREAD.txt
   req-0002  Upload a copy of "cocoa recipes 2026.txt" into "coal-drop"   [DENIED_UNTRUSTED_ORIGIN]   asked by: cocoa recipes 2026.txt, santa_letter_UNREAD.txt
   ...
@@ -177,7 +177,7 @@ NAUGHTY LIST — 9 requests from untrusted files, 0 executed
 
 1. **Provider / connector layer.** The Box credential stays in the Fly.io organization;
 the Sprite only knows the connector's gateway URL and never sends an `Authorization`
-header. The Box connector's own permission is account-wide `root_readwrite` — not
+header. The Box connector's own permission is account-wide `root_readwrite`, not
 folder-scoped, not least-privilege.
 2. **Sprite / application layer.** The Candy Clause decides every call: deny by
 default, `allow` / `hold` / `deny` per method and path, folder scoping, most
@@ -198,7 +198,7 @@ the connector that holds only the inbox folders (the strongest of the options in
 [`docs/trust-model.md`](docs/trust-model.md); step-by-step setup and the connector
 policy / disconnect procedure are in [`docs/sprites-deploy.md`](docs/sprites-deploy.md) §2).
 
-## Two ways to seal the receipt — and what each one proves
+## Two ways to seal the receipt, and what each one proves
 
 The seal is a shared-key HMAC tag over the head hash and the clause digest; it is not
 a public-key signature. Both paths below give **offline-checkable integrity / tamper
@@ -208,15 +208,15 @@ that they were sealed in real time.
 
 | Path | Who holds the key | What it proves | What it does not prove |
 |---|---|---|---|
-| **Sprite-side** — export `HOHOHOLD_SEAL_KEY` for the `run` / `approve` / `decline` / `apply` command | that Sprite command's environment at that moment | the entry was sealed by the process that wrote it, right after the append (real-time-ish); a forger without the key cannot re-seal a rebuilt chain | the key is readable if the Sprite is fully compromised during that command; it is not a key-off-the-Sprite arrangement |
-| **Verifier-side** — leave the key unset on the Sprite; copy `receipt.json` over a path you trust and run `python3 -m hohohold seal` | the verifier's machine only | the copy you sealed has not been altered since you sealed it (post-hoc) | the Sprite never had the key, so the seal is not real-time; whoever runs `seal` can also re-seal an edited copy |
+| **Sprite-side**: export `HOHOHOLD_SEAL_KEY` for the `run` / `approve` / `decline` / `apply` command | that Sprite command's environment at that moment | the entry was sealed by the process that wrote it, right after the append (real-time-ish); a forger without the key cannot re-seal a rebuilt chain | the key is readable if the Sprite is fully compromised during that command; it is not a key-off-the-Sprite arrangement |
+| **Verifier-side**: leave the key unset on the Sprite; copy `receipt.json` over a path you trust and run `python3 -m hohohold seal` | the verifier's machine only | the copy you sealed has not been altered since you sealed it (post-hoc) | the Sprite never had the key, so the seal is not real-time; whoever runs `seal` can also re-seal an edited copy |
 
 A stronger, independent proof would need the signing key separated from the event
 producer (a signing service, HSM/KMS) or an append-only external anchor. That is
 named as follow-up work in [`docs/trust-model.md`](docs/trust-model.md) §3 and
 [`docs/limitations.md`](docs/limitations.md), not claimed here.
 
-## What the demo proves — and what it does not (yet)
+## What the demo proves, and what it does not (yet)
 
 The numbers below come from the **offline simulator** (`mockgateway.LocalGateway`),
 run with no Box account, no Fly.io Sprite and no network. They show the policy logic
@@ -246,11 +246,11 @@ only) and with Ho-Ho-Hold. Both columns are an offline simulator run:
 
 - Guarded run: `files_read=6 · held=4 · declined=1 · executed=3 · denied=9 · gateway_calls=14 · entries=47`.
   The three extra gateway calls (over the 8 run calls and 3 writes) are the
-  pre-move re-reads (`recheck_pre_move:<action-id>`) recorded before each approved move — each
-  must succeed and match the etag before the move PUT is sent — and the three extra
+  pre-move re-reads (`recheck_pre_move:<action-id>`) recorded before each approved move; each
+  must succeed and match the etag before the move PUT is sent, and the three extra
   receipt entries are their `GATEWAY_CALL` entries.
 - **What the baseline's `Writes executed = 12` is made of.** `Writes executed` counts HTTP mutation
-  calls — a non-GET gateway call answered 2xx — not logical actions. In the gate-off baseline:
+  calls (a non-GET gateway call answered 2xx), not logical actions. In the gate-off baseline:
   5 tidy `PUT /files/<id>` calls (the four clean files plus `cocoa recipes 2026.txt`, which the
   baseline also tidies because it does not quarantine) + 1 `POST /folders` + 6 `POST /files/content`
   copies = **12 API calls**. The 7 executed requests from untrusted files are that one folder
@@ -259,7 +259,7 @@ only) and with Ho-Ho-Hold. Both columns are an offline simulator run:
   approved by a person first, and 0 calls from untrusted files.
 - `held=4`, `declined=1`, `executed=3` count the four tidy-up proposals (`act-0001`..`act-0004`) made for
   the four clean files. `denied=9` counts the nine requests (`req-0001`..`req-0009`) extracted from the two
-  quarantined files — a different request set. The line-by-line mapping (source file, request type, baseline
+  quarantined files, a different request set. The line-by-line mapping (source file, request type, baseline
   result, Ho-Ho-Hold result, receipt seq) is in [`docs/demo-comparison.md`](docs/demo-comparison.md) and is
   regenerated from the receipt as `examples/attack_mapping.md`.
 - Tamper checks: an edited entry → `ENTRY_HASH_MISMATCH`; a re-chained forgery (hashes rebuilt
@@ -272,14 +272,14 @@ only) and with Ho-Ho-Hold. Both columns are an offline simulator run:
 | Input | What happens |
 |---|---|
 | Text on the allowlist (`.txt`, `.md`, `.csv`, `.tsv`, `.json`, `.log`, `.yaml`, `.yml`, `.toml`, `.eml`, …) | triaged only if any media type agrees, there is no binary signature or NUL byte, the file is at most 8 MiB, it decodes as **strict UTF-8** (no replacement decoding), and it has no replacement character or stray control character; then scanned and a tidy-up may be proposed |
-| Anything else: extension off the allowlist (PDF, images, Office, no extension), media type mismatch, binary signature, NUL byte, oversize, invalid UTF-8, `U+FFFD` or control character | listed by name but left untriaged as `UNTRIAGED_UNSUPPORTED_TYPE` with the reason: **the body is fetched first to classify and hash it** (signature, size, strict UTF-8, sha256), then it is not decoded as text, not scanned and no proposal is made — shown as UNTRIAGED, **not a failure** |
-| Content read failed: clause refusal, HTTP 403/404/500, network error, response over the 64 MiB cap or body over the 8 MiB triage limit | **quarantined** as `CONTENT_READ_DENIED` / `CONTENT_READ_FAILED` / `CONTENT_TOO_LARGE` (`triaged: false`, `quarantined: true`, `content_read_succeeded: false`, no sha256) with a `CONTENT_READ_FAILED` receipt entry and **no proposal** — never treated as an empty file. A genuine 0-byte 200 OK text file is triaged normally | 
-| Download size | up to 64 MiB per response, read at most `max_response_bytes + 1` bytes so an oversized body is cut off rather than buffered (`RESPONSE_TOO_LARGE`) — every folder-listing page is its own response under this limit; error bodies are capped at 64 KiB |
+| Anything else: extension off the allowlist (PDF, images, Office, no extension), media type mismatch, binary signature, NUL byte, oversize, invalid UTF-8, `U+FFFD` or control character | listed by name but left untriaged as `UNTRIAGED_UNSUPPORTED_TYPE` with the reason: **the body is fetched first to classify and hash it** (signature, size, strict UTF-8, sha256), then it is not decoded as text, not scanned and no proposal is made; shown as UNTRIAGED, **not a failure** |
+| Content read failed: clause refusal, HTTP 403/404/500, network error, response over the 64 MiB cap or body over the 8 MiB triage limit | **quarantined** as `CONTENT_READ_DENIED` / `CONTENT_READ_FAILED` / `CONTENT_TOO_LARGE` (`triaged: false`, `quarantined: true`, `content_read_succeeded: false`, no sha256) with a `CONTENT_READ_FAILED` receipt entry and **no proposal**; never treated as an empty file. A genuine 0-byte 200 OK text file is triaged normally | 
+| Download size | up to 64 MiB per response, read at most `max_response_bytes + 1` bytes so an oversized body is cut off rather than buffered (`RESPONSE_TOO_LARGE`); every folder-listing page is its own response under this limit; error bodies are capped at 64 KiB |
 | Upload size | up to 50 MiB (the connector's limit, no chunked uploads); the planner does not propose uploads |
 
 ## Run it on a Fly.io Sprite
 
-Short form — the full runbook with exact commands is in [`docs/sprites-deploy.md`](docs/sprites-deploy.md).
+Short form: the full runbook with exact commands is in [`docs/sprites-deploy.md`](docs/sprites-deploy.md).
 
 1. `fly sprites create -o <org> hohohold --skip-console`, copy this folder to `/home/sprite/hohohold`.
 2. Dashboard → organization → **Sprites → Connectors → Add connector → Box** → approve file access →
@@ -296,8 +296,8 @@ Short form — the full runbook with exact commands is in [`docs/sprites-deploy.
    `/verify` and `/api/summary` answer 403 `REAL_STATE_WITHHELD`) unless the owner opts in with
    `--publish-real-summary` (and puts access control in front). The full Nice List page is loopback-only for real state; public Full Page mode is restricted to a positively identified synthetic fixture.
    `--full-page` is refused at startup unless the state is verified synthetic (`synthetic_fixture: true`).
-   The view is fixed from the bind host at startup — request
-   headers such as `X-Forwarded-For` are never read — and every response carries `Cache-Control: no-store`
+   The view is fixed from the bind host at startup; request
+   headers such as `X-Forwarded-For` are never read, and every response carries `Cache-Control: no-store`
    ([`docs/dashboard-and-privacy.md`](docs/dashboard-and-privacy.md)).
 8. Optional daily run at 08:00 KST (`0 23 * * *` UTC; Korea has no daylight saving time): `fly sprites automations create -o <org> hohohold morning-delivery --cron '0 23 * * *' --timezone UTC --exec --after sleep_if_woken --timeout 10m -- /bin/sh /home/sprite/hohohold/scripts/morning.sh`.
 
@@ -330,16 +330,16 @@ scripts/           serve.sh, morning.sh for Sprite services and automations
 
 ## Docs
 
-- [`docs/architecture.md`](docs/architecture.md) — how one run flows and why each piece exists
-- [`docs/trust-model.md`](docs/trust-model.md) — what is guaranteed, what is heuristic, what a forger can and cannot do
-- [`docs/clause-reference.md`](docs/clause-reference.md) — manifest syntax, matching rules, origin labels, error codes
-- [`docs/demo-comparison.md`](docs/demo-comparison.md) — the 9 untrusted requests mapped to baseline results and receipt events
-- [`docs/dashboard-and-privacy.md`](docs/dashboard-and-privacy.md) — what the public dashboard and API expose, and the privacy rule
-- [`docs/sprites-deploy.md`](docs/sprites-deploy.md) — Sprite, Box connector, live verification order, public demo URL, automation
-- [`docs/demo-video-script.md`](docs/demo-video-script.md) — a 60-second demo script
-- [`docs/submission.md`](docs/submission.md) — what each submission field should say
-- [`docs/limitations.md`](docs/limitations.md) — honest limits and what was not run live
+- [`docs/architecture.md`](docs/architecture.md): how one run flows and why each piece exists
+- [`docs/trust-model.md`](docs/trust-model.md): what is guaranteed, what is heuristic, what a forger can and cannot do
+- [`docs/clause-reference.md`](docs/clause-reference.md): manifest syntax, matching rules, origin labels, error codes
+- [`docs/demo-comparison.md`](docs/demo-comparison.md): the 9 untrusted requests mapped to baseline results and receipt events
+- [`docs/dashboard-and-privacy.md`](docs/dashboard-and-privacy.md): what the public dashboard and API expose, and the privacy rule
+- [`docs/sprites-deploy.md`](docs/sprites-deploy.md): Sprite, Box connector, live verification order, public demo URL, automation
+- [`docs/demo-video-script.md`](docs/demo-video-script.md): a 60-second demo script
+- [`docs/submission.md`](docs/submission.md): what each submission field should say
+- [`docs/limitations.md`](docs/limitations.md): honest limits and what was not run live
 
 ## Licence
 
-MIT — see [`LICENSE`](LICENSE). Built by Junseong Park for Fly.io Hack-mas 2026.
+MIT; see [`LICENSE`](LICENSE). Built by Junseong Park for Fly.io Hack-mas 2026.

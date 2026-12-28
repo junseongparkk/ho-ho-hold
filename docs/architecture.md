@@ -89,7 +89,7 @@ python3 -m hohohold run --clause clause.json
    `ACTION_DENIED` with `DENIED_UNTRUSTED_ORIGIN`, and the entry keeps that origin
    label. Nothing is sent, nothing is queued for approval. The same rule refuses any
    request whose origin is missing, unknown or malformed: only `origin: agent` is
-   trusted, and the label is set by the reader/planner — never read from file text.
+   trusted, and the label is set by the reader/planner, never read from file text.
 7. **Wait for a person.** `review` lists held actions.
    - `approve <id>` appends `ACTION_APPROVED` with a deterministic approval token ID
      bound to that action's digest (an identifier, not a secret bearer token), the
@@ -115,7 +115,7 @@ python3 -m hohohold run --clause clause.json
      If that re-read cannot be completed (clause refusal, HTTP error, network error,
      malformed answer) the move is refused fail-closed (`PRE_MOVE_RECHECK_DENIED` /
      `PRE_MOVE_RECHECK_FAILED`, the `pre_read` label recorded on the refusal) with
-     **no PUT sent** — the action stays awaiting apply and a later `apply` retries
+     **no PUT sent**; the action stays awaiting apply and a later `apply` retries
      the re-read. If the re-read shows Box already at the approved name and parent,
      the action closes from that re-read (`resolved_by_recheck`) with no PUT sent.
      No atomic stale-revision guarantee (TOCTOU remains).
@@ -128,7 +128,7 @@ python3 -m hohohold run --clause clause.json
    the file from Box (`GET /files/<id>`, rule C-08) and closes the action if the
    approved state is already there (`resolved_by_recheck`), resends only if the etag
    is unchanged (with `If-Match` for a rename, without it for a move), and refuses
-   with `STALE_SOURCE_REVISION` if the file changed — idempotent state convergence,
+   with `STALE_SOURCE_REVISION` if the file changed; idempotent state convergence,
    not exactly-once delivery.
 9. **Seal and verify.** With `HOHOHOLD_SEAL_KEY` exported for the command the
    Sprite-side process seals the receipt with HMAC-SHA256 over the head hash and
@@ -179,7 +179,7 @@ denied=9 · gateway_calls=14 · entries=47` (8 read calls + 3 pre-move re-reads 
   replayed for a different name, folder or file: the approval token ID is a
   deterministic identifier derived from the
   receipt id, the action id, the action digest and the approval index (not a secret
-  bearer token — possession alone grants nothing), and the
+  bearer token (possession alone grants nothing), and the
   verifier rejects an execution whose token is reused, comes from another action or
   whose digest differs. The digest covers `kind`, `method`, `path`, `body` (new name
   and/or destination folder id) and `context` (destination folder, source file,

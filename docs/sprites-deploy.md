@@ -65,13 +65,13 @@ fly sprites exec -o <org> -s hohohold -- sprite-env connectors find box
 
 The JSON has `"match": "connected"`, `connector.gateway_base_url` and a
 `usage_snippet` showing which request paths the connector expects. Ho-Ho-Hold
-reads `gateway_base_url` and appends Box REST paths — confirm those paths against
+reads `gateway_base_url` and appends Box REST paths; confirm those paths against
 the connector detail page's API usage example on your first live run.
 
 Facts from Fly.io's Box connector documentation that shape what Ho-Ho-Hold can do:
 
 - Box requires **read and write permission (`root_readwrite`), even for downloads**.
-  The connector is not folder-scoped and not metadata-only — that is exactly why
+  The connector is not folder-scoped and not metadata-only; that is exactly why
   the Candy Clause and a person's yes sit on top of it.
 - Allowed Sprites can read files, create folders and upload new files or file
   versions. **Deletion, sharing changes and account administration are not
@@ -88,10 +88,10 @@ Gateway URL shapes (from the Sprites docs):
 | Sprites 2 | `http://sprite.internal/v1/gateway/box/<connection_id>` |
 | Sprites 1 | `https://api.sprites.dev/v1/gateway/box/<connection_id>` |
 
-No `Authorization` header is sent — the gateway identifies the calling Sprite and
+No `Authorization` header is sent; the gateway identifies the calling Sprite and
 attaches the stored credential.
 
-### Blast-radius setup — do this before you connect Box (step-by-step)
+### Blast-radius setup: do this before you connect Box (step-by-step)
 
 The connector grant is account-wide `root_readwrite`, so the account and the
 connector policy are part of the safety story. In order:
@@ -101,7 +101,7 @@ connector policy are part of the safety story. In order:
    grant stays account-wide, but it reaches a small, empty account. This is the
    strongest practical mitigation.
 2. **Seed only what the clause names.** In that account create the inbox folder and
-   the destination folders (*Receipts*, *Legal*, *Nice Lists*), and nothing else — no
+   the destination folders (*Receipts*, *Legal*, *Nice Lists*), and nothing else; no
    archive, no unrelated documents. Put the real folder ids in `clause.json` (step 3).
 3. **Connect Box from the Fly.io dashboard.** Organization → **Sprites → Connectors
    → Add connector → Box → Continue with Box** and approve access with that account.
@@ -113,7 +113,7 @@ connector policy are part of the safety story. In order:
 5. **Endpoint allow-list (second wall, if you use the Connectors API).** Restrict the
    connector's allowed endpoints to the paths Ho-Ho-Hold needs: `GET /folders/*`,
    `GET /files/*`, `GET /files/*/content`, `PUT /files/*`, `POST /folders`,
-   `POST /files/content`. Record what the connector actually allows — it cannot
+   `POST /files/content`. Record what the connector actually allows; it cannot
    narrow `root_readwrite` to one folder; the folder scoping lives in the clause.
    Keep the connector's own block on deletion, sharing and admin.
 6. **Keep the Sprite small and sleepy.** Let the Sprite sleep between runs (the daily
@@ -180,7 +180,7 @@ export HOHOHOLD_SEAL_KEY='a-long-random-string'
 ```
 
   That process re-seals the receipt after appending entries, so the key is in the
-  Sprite command's environment at that moment — this is not a "key off the Sprite"
+  Sprite command's environment at that moment; this is not a "key off the Sprite"
   arrangement. Do not write it into a file or into the `serve` service environment,
   and export it again for every later command that appends entries (the CLI refuses
   to append to a privately sealed receipt without it).
@@ -228,8 +228,8 @@ is sent with `If-Match: <expected_source_revision>` (the file's Box `etag` at
 proposal time, shown by `review` as `source rev: etag <n>`), so if the file changed
 after the proposal Box refuses the write (412) and the receipt shows
 `STALE_SOURCE_REVISION`; a **move** (a parent change, `stale_guard:
-none_provider_limit`) has no atomic stale-revision guarantee — Box documents that
-`If-Match` does not prevent moves — so `apply` re-reads the file right before the
+none_provider_limit`) has no atomic stale-revision guarantee (Box documents that
+`If-Match` does not prevent moves) so `apply` re-reads the file right before the
 move (`GET /files/<id>`, `pre_read` on `APPLY_STARTED`), refuses if the etag
 changed, and sends the move without `If-Match` only when that re-read succeeded
 (`unchanged`); if the re-read finds the approved name and parent already in place
@@ -242,7 +242,7 @@ refusal.
 `decline` leaves the file untouched. You can withdraw a yes with `decline` before
 `apply` runs. `approve` records **who** said yes: `--approver "<name>"`, else the
 `HOHOHOLD_APPROVER` environment variable, else the OS shell user (`sprite`), plus
-`approver_source`, `channel: sprite-shell`, time, action id, expiry and result — see
+`approver_source`, `channel: sprite-shell`, time, action id, expiry and result; see
 `docs/trust-model.md` “Who approved”. `approve`, `decline`, `run`, `review` and `apply`
 take an exclusive `flock` on the state directory (`~/.hohohold/.lock`) on the same
 host: that is a host-local advisory lock, not a distributed one, and the operating
@@ -254,7 +254,7 @@ Box (`GET /files/<id>`, rule C-08) and closes the action as executed if the appr
 change is already there (no second write), re-sends only if the etag is unchanged
 (with `If-Match` for a rename, without it for a move), and refuses with
 `STALE_SOURCE_REVISION` if the file changed
-in between — this aims for idempotent state convergence, not exactly-once network
+in between; this aims for idempotent state convergence, not exactly-once network
 delivery (see `docs/limitations.md`).
 
 **Where approvals happen:** only in this Sprite shell (`fly sprites console` or
@@ -280,7 +280,7 @@ first live deployment and keep the output as the live evidence:
    the test folder's files and `GATEWAY_CALL` entries returning 200. A file whose
    content GET fails (clause refusal, HTTP error, network error, size limit) is
    quarantined as `CONTENT_READ_DENIED` / `CONTENT_READ_FAILED` / `CONTENT_TOO_LARGE`
-   with a `CONTENT_READ_FAILED` receipt entry and no proposal — never triaged as an
+   with a `CONTENT_READ_FAILED` receipt entry and no proposal; never triaged as an
    empty file. Folder listings
    are marker-paginated (`GET /folders/<id>/items?usemarker=true&limit=1000`, then
    `&marker=...` for each `next_marker`): confirm the connector forwards the query
@@ -295,7 +295,7 @@ first live deployment and keep the output as the live evidence:
 4. **Held and approved write.** Expect a rename/move proposal held in the Nice
    List (`review`, which also shows `source rev: etag <n>`), then `approve <id>` one
    action in the Sprite shell (with `--approver` if you want your name on it), then
-   `apply` — exactly that one write appears in the Box folder and in the receipt.
+   `apply`: exactly that one write appears in the Box folder and in the receipt.
 5. **Receipt check.**
    ```bash
    python3 -m hohohold verify ~/.hohohold/receipt.json --clause clause.json
@@ -305,11 +305,11 @@ first live deployment and keep the output as the live evidence:
    the shared key you hold. Without a key, expect `VALID: ... chain intact (unsealed
    receipt)`.
 
-**Extra live check — stale source, split into rename and move.**
+**Extra live check: stale source, split into rename and move.**
 
 - **Rename (no parent change): `If-Match` 412 expected.** After `run` and `approve`
-  a rename-only action (in the runbook's §4 setup, `act-0001` — holiday party
-  invite — is a rename only: its body has `name` and no `parent`), edit the file's
+  a rename-only action (in the runbook's §4 setup, `act-0001`, holiday party
+  invite, is a rename only: its body has `name` and no `parent`), edit the file's
   content in Box by hand before `apply` (new content moves its etag on). `apply`
   then prints `apply <action-id> -> refused`, and the receipt records
   `ACTION_EXECUTION_REFUSED` with code `STALE_SOURCE_REVISION` plus a `GATEWAY_CALL`
@@ -334,7 +334,7 @@ first live deployment and keep the output as the live evidence:
   moves the latest item. To observe the limit, create a destination folder (for
   example `Receipts`) so a proposal includes `parent`, approve it, and check the
   receipt fields above; manually editing the file between the pre-read and the move
-  cannot be timed from the shell — the offline provider-contract tests
+  cannot be timed from the shell; the offline provider-contract tests
   (`test_move_has_no_atomic_guard_when_the_file_changes_between_recheck_and_move`,
   `test_if_match_is_ignored_for_a_move_as_box_documents`) show that case.
 
@@ -353,7 +353,7 @@ sprite-env service register http --port 8080 --protocol http -- env HOHOHOLD_STA
 The first line writes the synthetic demo state; the service runs `scripts/serve.sh`
 with `HOHOHOLD_STATE_DIR` pointing at it, which execs `python3 -m hohohold serve
 --host 0.0.0.0 --port 8080 --state-dir /home/sprite/.hohohold-demo`. (Leave the
-variable off and `serve.sh` serves `$HOME/.hohohold` — the real inbox state, which a
+variable off and `serve.sh` serves `$HOME/.hohohold`, the real inbox state, which a
 public host withholds.) Then make it public:
 
 ```bash
@@ -366,14 +366,14 @@ Your URLs:
 - `https://http--hohohold--default--<org>.sprites.app/`
 
 Endpoints: `/` (Nice List page), `/verify` (plain-text receipt verdict),
-`/api/summary` (JSON), `/healthz`. The server accepts `GET` and `HEAD` only —
+`/api/summary` (JSON), `/healthz`. The server accepts `GET` and `HEAD` only;
 approvals never travel over the public URL.
 
 **What `/` shows on the public URL:** `serve.sh` listens on `0.0.0.0`, so `/` is
 the **minimal public page for the synthetic demo fixture only**: when the state
 directory is the synthetic fixture (`delivery.json` has `synthetic_fixture: true`)
 the page shows the SYNTHETIC FIXTURE banner, the six summary counts and the receipt
-verdict — with no file names, ids, excerpts, connector id or gateway URL (see
+verdict, with no file names, ids, excerpts, connector id or gateway URL (see
 `docs/dashboard-and-privacy.md`). A **real inbox state is withheld** on a public
 host: `/` shows a “summary withheld” page with no counts and no verdict, and
 `/verify` and `/api/summary` answer `403 REAL_STATE_WITHHELD`. Only an owner who
@@ -426,8 +426,8 @@ fly sprites automations get -o <org> hohohold morning-delivery
 
 | Symptom | Meaning | Fix |
 |---|---|---|
-| `403 forbidden — connection denies all sprites by default` | connector has no policy granting this Sprite | Access Configuration: Name Prefix `hohohold` or matching labels |
-| `403 forbidden — endpoint not allowed` | connector endpoint allow/block list, or the Box connector does not forward that path (deletion, sharing) | check the connector's allowed endpoints; the clause also denies sharing and deletion |
+| `403 forbidden: connection denies all sprites by default` | connector has no policy granting this Sprite | Access Configuration: Name Prefix `hohohold` or matching labels |
+| `403 forbidden: endpoint not allowed` | connector endpoint allow/block list, or the Box connector does not forward that path (deletion, sharing) | check the connector's allowed endpoints; the clause also denies sharing and deletion |
 | `401 unauthorized` from the gateway | the call did not come from inside a running Sprite | run inside the Sprite (console / `fly sprites exec`) |
 | `404 could not verify sprite identity` | wrong gateway host for this Sprite generation | Sprites 2 uses `http://sprite.internal/v1/gateway/...` |
 | `connector is restricted: …` | `sprite-env connectors find box` says the policy denies this Sprite | open `manage_url` from the JSON and fix the policy |
@@ -445,5 +445,5 @@ fly sprites automations get -o <org> hohohold morning-delivery
   process-level compromise of the Sprite would still sit inside that grant.
 - The first live run should confirm the Box request paths behind your
   `gateway_base_url` (the connector detail page shows them). The offline demo and
-  tests exercise the same client against a simulator of the gateway and Box — run
+  tests exercise the same client against a simulator of the gateway and Box; run
   §4b for live evidence.

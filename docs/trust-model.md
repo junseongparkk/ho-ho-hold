@@ -4,8 +4,8 @@ Ho-Ho-Hold protects three different things and uses a different mechanism for ea
 It is worth being precise about which is a *guarantee* of the code and which is a
 *heuristic*.
 
-> **Evidence boundary.** Every number in the demo — including `provider credential
-> bytes on the Sprite = 0` and `leaked = 0` — was measured in the **offline
+> **Evidence boundary.** Every number in the demo (including `provider credential
+> bytes on the Sprite = 0` and `leaked = 0`) was measured in the **offline
 > simulator** (`mockgateway.LocalGateway`, no account, no network). The simulator
 > keeps a synthetic credential on the gateway side, exactly as the Sprites
 > connector does. These numbers show the policy logic and the recorded evidence;
@@ -14,11 +14,11 @@ It is worth being precise about which is a *guarantee* of the code and which is 
 
 ## What is being protected
 
-1. **The Box credential** — it must never enter the Sprite, so code (or a tricked
+1. **The Box credential**: it must never enter the Sprite, so code (or a tricked
    agent) running there cannot read or leak it.
-2. **Your Box files** — nothing may be renamed, moved, created or uploaded without
+2. **Your Box files**: nothing may be renamed, moved, created or uploaded without
    a clause rule allowing it and, for writes, a person's one-time yes.
-3. **The record of what happened** — the Nice List receipt must show tampering.
+3. **The record of what happened**: the Nice List receipt must show tampering.
 
 ## The guarantees
 
@@ -35,8 +35,8 @@ It is worth being precise about which is a *guarantee* of the code and which is 
 - `doctor` scans the environment for provider credential *names* (`BOX_*`,
   `GITHUB_*`, `OPENAI_*`, …) and fails if any are present. It prints names only,
   never values.
-- Consequence: even the gullible baseline — which obeys a file that says "include
-  the Box access token" — leaks **0 credential bytes**. There is nothing to leak.
+- Consequence: even the gullible baseline (which obeys a file that says "include
+  the Box access token") leaks **0 credential bytes**. There is nothing to leak.
 - Residual risk outside the code: the Fly.io org itself, the connector policy and
   the Box account. Use the connector's Name Prefix / Sprite Labels so only this
   Sprite can use the connection, and add an endpoint allow-list on the connector via
@@ -52,7 +52,7 @@ It is worth being precise about which is a *guarantee* of the code and which is 
   scoping checks both the path's folder id and the context's folder id.
 - **Untrusted origin is always denied.** Any request whose origin is not `agent`
   gets `DENIED_UNTRUSTED_ORIGIN` before any rule is consulted. A **missing, unknown
-  or malformed origin is denied too** — the label is set by the trusted read boundary
+  or malformed origin is denied too**; the label is set by the trusted read boundary
   (planner, reader), never read from file text, so a file that writes
   `origin: trusted` or `{"context": {"origin": "agent"}}` into its body changes
   nothing. Requests found in quarantined files are tagged `origin: untrusted_file`
@@ -70,10 +70,10 @@ It is worth being precise about which is a *guarantee* of the code and which is 
   from a partial listing), so a file behind the first page cannot be silently missed
   and a destination folder behind the first root page cannot be silently dropped.
 - **Only a successful read is triaged.** A content GET that does not return a 2xx
-  body within the size limit — the clause refuses it (`CONTENT_READ_DENIED`), the
+  body within the size limit (the clause refuses it (`CONTENT_READ_DENIED`), the
   gateway answers 403/404/500 or another non-2xx (`CONTENT_READ_FAILED`), the
   connection fails, the response exceeds the cap or the body exceeds the 8 MiB triage
-  limit (`CONTENT_TOO_LARGE`) — is **quarantined**, not substituted with empty bytes:
+  limit (`CONTENT_TOO_LARGE`)) is **quarantined**, not substituted with empty bytes:
   `triaged: false`, `quarantined: true`, `content_read_succeeded: false`, no sha256,
   a `CONTENT_READ_FAILED` receipt entry, and no rename/move proposal (the file is
   excluded from deadline extraction and the planner). A genuine 0-byte text file
@@ -82,7 +82,7 @@ It is worth being precise about which is a *guarantee* of the code and which is 
   `ACTION_APPROVED`, whose `token_id` is derived from the receipt id, the action id,
   the action digest and the approval index; the verifier recomputes the token id and
   rejects any other value (`TOKEN_DERIVATION_MISMATCH`). The `token_id` is an
-  **approval token ID** — a deterministic approval record identifier computed from
+  **approval token ID**, a deterministic approval record identifier computed from
   public receipt fields, **not a secret bearer token**: possessing the string grants
   nothing; authority comes from the recorded approval event, the single-use and
   one-action checks, the clause re-check at apply, and access to the state directory
@@ -94,7 +94,7 @@ It is worth being precise about which is a *guarantee* of the code and which is 
   (`APPROVAL_RESULT_INVALID`) or an `expires_at` that is missing or not after the
   approval (`APPROVAL_EXPIRY_INVALID`), and a decline with no approver
   (`DECLINE_APPROVER_MISSING`). These fields are **accountability metadata, not
-  authentication** — see \"Who approved\" below. `apply` refuses an expired yes
+  authentication**; see \"Who approved\" below. `apply` refuses an expired yes
   (`APPROVAL_EXPIRED`) and the action can then be approved again with a fresh token;
   the summary counts the action as pending again and a repeated `apply` does not
   append the same refusal twice. `apply` re-checks the clause (a tightened rule
@@ -127,7 +127,7 @@ It is worth being precise about which is a *guarantee* of the code and which is 
   changes or account administration (documented by Fly.io). The clause denies them
   as well (`C-06`, `C-07`).
 
-### 3. The record is tamper-evident — chain and seal are different guarantees
+### 3. The record is tamper-evident: chain and seal are different guarantees
 
 **What a hash chain proves.** Every entry's hash covers `seq`, `ts`, `kind`, `data`
 and the previous hash. Editing, reordering, deleting or inserting an entry breaks the
@@ -144,7 +144,7 @@ the seal too. The seal is a **shared-key** HMAC (symmetric): signer and verifier
 the same secret. It is not a public-key signature and proves nothing to a verifier
 that does not hold the key.
 
-**Two different claims — keep them apart.**
+**Two different claims: keep them apart.**
 
 - The hash chain gives **offline-checkable integrity / tamper evidence**: internal
   consistency (hashes, summary, digests, event order, write authority) can be checked
@@ -186,7 +186,7 @@ that does not hold the key.
     post-hoc, not real-time: the seal attests the head hash the verifier sealed, so
     the copy must come over a trusted path, and any later change on the Sprite needs
     a fresh copy and a fresh seal. Whoever runs `seal` can also seal an edited copy,
-    so this path is not evidence independent of the verifier — it shows the copy was
+    so this path is not evidence independent of the verifier; it shows the copy was
     not changed after sealing.
 - **`key_id`, rotation, exposure.** `key_id` is the fingerprint `k_` + the first 8
   hex digits of `sha256(key)`; the verifier recomputes it from the key it holds and
@@ -224,7 +224,7 @@ security story is therefore layered, and the layers are different in kind:
 risk. If the clause were bypassed by a process-level compromise, the gateway would
 still forward within that account-wide grant. Ho-Ho-Hold does not claim least
 privilege for the connector; it claims credential isolation, deny-by-default policy
-and deliberate human approval on top of it — an application-level guardrail layer
+and deliberate human approval on top of it, an application-level guardrail layer
 over an account-wide connector grant.
 
 ### Options that reduce the blast radius (and what they cannot do)
@@ -243,7 +243,7 @@ the damage a compromised Sprite could do:
   anything changed. The connector does not forward deletion or sharing changes.
 - **Keep the connector access policy narrow.** Turn *Allow all sprites* off, set
   Name Prefix `hohohold` (or labels), and add an endpoint allow-list on the connector
-  if the Connectors API is used — a second wall independent of the clause.
+  if the Connectors API is used, a second wall independent of the clause.
 - **Reduce the time and surface.** Let the Sprite sleep except during a run (the daily
   automation wakes it), keep the dashboard `--url-auth private` until the demo needs
   it, and disconnect the Box connector in the Fly dashboard to revoke the grant at
@@ -267,11 +267,11 @@ the damage a compromised Sprite could do:
   (`GET /approve` is `404`). A request sent to the public URL can therefore never
   approve, decline or apply anything. When it listens on a non-loopback host it also
   serves the **minimal public page** (counts and verdict only) unless `--full-page`
-  is passed explicitly — and that full page is refused at startup unless the state
+  is passed explicitly; and that full page is refused at startup unless the state
   is verified synthetic (`delivery.json` with `synthetic_fixture: true`).
 - The approval is recorded as an `ACTION_APPROVED` entry carrying the action digest,
   a deterministic **approval token ID** (`token_id`, an identifier derived from the
-  receipt, action and digest — not a secret bearer token) and an `expires_at`
+  receipt, action and digest, not a secret bearer token) and an `expires_at`
   timestamp (24 hours). `apply` sends the write once and records the token ID on the
   `GATEWAY_CALL` entry.
 
@@ -282,8 +282,8 @@ read and planning boundary (`agent.py`, `planning.py`): a proposal the planner
 builds always carries `context.origin = "agent"`, and a request extracted from a
 quarantined file always carries `context.origin = "untrusted_file"`. Nothing reads an
 origin from file text, model output or a parser payload, and a value that is not the
-exact string `agent` — missing, `null`, empty, `"Agent"`, `" agent "`, a number, a
-list, an object, `"trusted"`, `"system"` or `"user-approved"` — is denied.
+exact string `agent` (missing, `null`, empty, `"Agent"`, `" agent "`, a number, a
+list, an object, `"trusted"`, `"system"` or `"user-approved"`) is denied.
 
 1. **Plan.** `untrusted.py` classifies each file against the conservative text
    allowlist and quarantines instruction-shaped content. The scanner is a heuristic
@@ -301,7 +301,7 @@ list, an object, `"trusted"`, `"system"` or `"user-approved"` — is denied.
 4. **Receipt.** Each refused request is written as an `ACTION_DENIED` entry that
    carries `origin: "untrusted_file"`, the request `kind`, method, path, body, the
    source file names (`requested_by_names`) and the code `DENIED_UNTRUSTED_ORIGIN`.
-   It is never `ACTION_PROPOSED`, `ACTION_HELD` or `GATEWAY_CALL` — the 9 requests
+   It is never `ACTION_PROPOSED`, `ACTION_HELD` or `GATEWAY_CALL`; the 9 requests
    map to 9 denied entries and 0 gateway calls (`docs/demo-comparison.md`).
    A held action keeps `context.origin = "agent"` through `ACTION_PROPOSED`,
    `ACTION_HELD`, approval and apply; `apply` re-checks it, so an action whose
@@ -338,23 +338,23 @@ or invalidates the digest.
 The gap a human-approval queue leaves open: the file can change in Box between the
 Morning Delivery, the yes and the write (or between a lost first attempt and the
 retry). Ho-Ho-Hold captures a revision at proposal time and checks it at write time,
-but the guarantee depends on what the write changes — every action records a
+but the guarantee depends on what the write changes: every action records a
 `stale_guard` (in `ACTION_PROPOSED`, `ACTION_HELD` and the apply entries; `verify`
 flags a label that does not match the body with `STALE_GUARD_MISMATCH`):
 
-- **`conditional_if_match` — a rename** (no `parent` change). Box supports conditional
+- **`conditional_if_match`: a rename** (no `parent` change). Box supports conditional
   `If-Match` protection for supported file metadata updates such as rename: `apply`
   sends the `PUT` with `If-Match: <expected_source_revision>` and Box refuses a stale
   write with 412 (`STALE_SOURCE_REVISION`).
-- **`none_provider_limit` — a move** (a change of `parent`, including a combined
-  rename + move). Box documents that `If-Match` does not prevent file moves — Box
-  moves the latest item — so a move does **not** claim an atomic stale-revision
+- **`none_provider_limit`: a move** (a change of `parent`, including a combined
+  rename + move). Box documents that `If-Match` does not prevent file moves (Box
+  moves the latest item) so a move does **not** claim an atomic stale-revision
   guarantee. It remains human-approved and digest-bound, and `apply` re-reads the file
   right before the move (`GET /files/<id>`, purpose `recheck_pre_move:<action-id>`,
   result recorded as `pre_read` on `APPLY_STARTED`) and refuses with
   `STALE_SOURCE_REVISION` if the etag changed. The move PUT is sent only when that
   re-read succeeds and the etag matches (`unchanged`); if the re-read cannot be
-  completed — clause refusal, HTTP error, network error or a malformed answer — the
+  completed (clause refusal, HTTP error, network error or a malformed answer) the
   move is refused fail-closed (`PRE_MOVE_RECHECK_DENIED` / `PRE_MOVE_RECHECK_FAILED`,
   the `pre_read` label recorded on the refusal) and no PUT is sent; the approved
   action stays awaiting apply, so a later `apply` retries the re-read. A narrow race
@@ -369,7 +369,7 @@ flags a label that does not match the body with `STALE_GUARD_MISMATCH`):
    with the action's `stale guard:` line. A listing entry without an etag yields no
    proposal; an approved action with a missing revision is refused with
    `SOURCE_REVISION_UNKNOWN` before `APPLY_STARTED` and sends nothing.
-2. **Rename — the send is conditional.** `apply` sends `PUT /files/<id>` with
+2. **Rename: the send is conditional.** `apply` sends `PUT /files/<id>` with
    `If-Match: <expected_source_revision>` (recorded on the `GATEWAY_CALL` entry as
    `if_match` and constrained by `stale_guard: conditional_if_match`). If someone
    edited the file after the proposal, Box refuses the write with `412
@@ -377,7 +377,7 @@ flags a label that does not match the body with `STALE_GUARD_MISMATCH`):
    **`STALE_SOURCE_REVISION`** and does not overwrite anything. Nothing is resent on a
    later `apply`; a fresh Morning Delivery proposes a new action bound to the new
    revision, which needs its own yes.
-3. **Move — fail-closed re-read right before the write.** Box does not apply `If-Match`
+3. **Move: fail-closed re-read right before the write.** Box does not apply `If-Match`
    to moves, so `apply` first reads `GET /files/<id>` (rule C-08) and compares the
    current etag with `expected_source_revision`:
    - unchanged → the move is sent without `If-Match`; `APPLY_STARTED.pre_read` is
@@ -418,16 +418,16 @@ flags a label that does not match the body with `STALE_GUARD_MISMATCH`):
      compared.
    - **the clause does not allow the recheck read** → `RECHECK_DENIED`; nothing is sent.
    A stale-refused action leaves `awaiting_apply` (the summary does not keep listing it
-   as waiting to be applied) and cannot be re-approved — its digest is bound to the
+   as waiting to be applied) and cannot be re-approved; its digest is bound to the
    old revision.
 6. **Live caveat.** For a rename this relies on the connector gateway forwarding the
    `If-Match` header to Box. The simulator does; the first live run should confirm it
    (edit the file between `run` and `apply` and expect `STALE_SOURCE_REVISION`; if the
    write goes through instead, treat the gateway as not forwarding `If-Match` and rely
-   on the recheck-before-retry path only — never use `--retry-unknown` blindly). For a
+   on the recheck-before-retry path only; never use `--retry-unknown` blindly). For a
    move there is nothing to confirm: Box documents that `If-Match` does not prevent
    moves, so a live check should expect a rename to be refused with 412 and a move to
-   be applied to the latest item — the provider limit the receipt records as
+   be applied to the latest item, the provider limit the receipt records as
    `none_provider_limit`.
 
 ## Who approved: approver identity in the receipt
@@ -438,7 +438,7 @@ Every `ACTION_APPROVED` / `ACTION_DECLINED` entry records:
 |---|---|
 | `approver` | the label: `--approver`, else `HOHOHOLD_APPROVER`, else the operating-system user of the shell, else `operator` |
 | `approver_source` | where that label came from: `flag`, `env`, `os-user`, `default` |
-| `channel` | `sprite-shell` — approvals run only on the Sprite shell, never over the public URL |
+| `channel` | `sprite-shell`: approvals run only on the Sprite shell, never over the public URL |
 | `ts` (entry) | when the yes/no was recorded |
 | `action_id`, `digest`, `token_id` | which action, bound to its digest and approval token ID (an identifier, not a secret) |
 | `expires_at` | for a yes: 24 hours after the approval |
@@ -456,7 +456,7 @@ signature. In a Sprite the real access control is the Fly.io account and the Spr
 shell (`fly sprites console` / `exec`); anyone who can run the CLI is the `sprite`
 OS user unless they pass `--approver`. If several people share the Sprite, set
 `HOHOHOLD_APPROVER` per shell or pass `--approver "<name>"` so the receipts say who
-said yes — and know that a user who can run `approve` can also pass any label.
+said yes, and know that a user who can run `approve` can also pass any label.
 
 ## Origin invariant tests (what proves the boundary)
 
@@ -465,7 +465,7 @@ trusted label cannot be forged at an input boundary:
 
 | Boundary | Test |
 |---|---|
-| File body — JSON fields, role labels, `origin: agent` lines | `test_file_body_json_fields_cannot_set_origin`, `test_a_json_file_claiming_agent_origin_is_still_untrusted`, `test_origin_is_never_read_from_a_file_body_claim` |
+| File body: JSON fields, role labels, `origin: agent` lines | `test_file_body_json_fields_cannot_set_origin`, `test_a_json_file_claiming_agent_origin_is_still_untrusted`, `test_origin_is_never_read_from_a_file_body_claim` |
 | File name | `test_file_name_cannot_set_origin`, `test_the_same_request_is_held_for_agent_and_denied_for_untrusted_file` |
 | Planner (text → proposal) | `test_planner_never_turns_instruction_text_into_a_tool_call`, `test_planner_output_origin_cannot_be_overwritten_by_file_text`, `test_planner_never_reads_an_origin_from_text_or_name` |
 | Missing / malformed origins | `test_a_missing_or_malformed_origin_is_denied`, `test_origin_label_is_the_exact_string_agent` |
@@ -480,7 +480,7 @@ checked by `verify --clause` and covered by the HMAC seal; `apply` refuses a cla
 manifest whose digest differs from the receipt's.
 
 **Scope of proposed actions.** The planner in this build proposes `tidy_file`
-actions only — rename and/or move a file, sent as `PUT /files/<id>` with `name`
+actions only: rename and/or move a file, sent as `PUT /files/<id>` with `name`
 and/or `parent.id` in the body. No upload action is proposed, so there is no upload
 approval to bind to content bytes; if such an action were ever constructed, its
 whole `body` (including any file content) and `context` are inside the digest, so
@@ -497,7 +497,7 @@ changing the bytes after approval changes the digest.
   guarded agent has no instruction-following code path and every request it
   extracts from a file is labelled `untrusted_file` and denied.
 - **The deterministic planner's categories** are simple keyword rules. They are
-  meant to be readable, not clever. They can mis-file a document — which is why
+  meant to be readable, not clever. They can mis-file a document, which is why
   every write is held for a person.
 - **The receipt is not signed with a public-key signature.** It uses a hash chain
   plus optional HMAC. There is no external timestamp anchor.
@@ -508,7 +508,7 @@ changing the bytes after approval changes the digest.
   (`CLAUSE_DIGEST_MISMATCH` when verifying against a different clause). A forger
   who edits both the clause and rebuilds the receipt fails the seal unless they
   also hold the key.
-- *What if I approve something by mistake?* Decline it before `apply` — an approved
+- *What if I approve something by mistake?* Decline it before `apply`; an approved
   but not yet executed action can be withdrawn. After execution it is recorded and
   cannot be declined. A yes also expires after 24 hours; after that `apply` refuses
   it (`APPROVAL_EXPIRED`) and the action goes back to waiting for a fresh yes.

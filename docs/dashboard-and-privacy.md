@@ -1,4 +1,4 @@
-# Dashboard — what it exposes, and the privacy rule
+# Dashboard: what it exposes, and the privacy rule
 
 `python3 -m hohohold serve` (the `http` service on port 8080) is a **read-only**
 dashboard: it answers `GET` and `HEAD` only. `POST`, `PUT`, `PATCH`, `DELETE`,
@@ -11,14 +11,14 @@ only in the Sprite shell (`python3 -m hohohold approve` / `decline`).
 | Where the server listens | `/` serves | Why |
 |---|---|---|
 | loopback (`127.0.0.1`, `localhost`, `::1`) | the **full Nice List page** (`report.html`, or the demo's `nice_list_report.html`) | the owner's own screen |
-| any other host (for example `0.0.0.0` in the Sprite `http` service), **synthetic fixture** state | the **minimal public page** — counts, receipt verdict and a SYNTHETIC FIXTURE banner | the only state a public URL publishes by default |
-| any other host, **real inbox state**, no opt-in | a **withheld page** — REAL INBOX STATE banner, “summary withheld”, no counts, no verdict, no receipt id; `/verify` and `/api/summary` answer `403 REAL_STATE_WITHHELD` | counts and the verdict are metadata too (how much mail, when it was last read) |
+| any other host (for example `0.0.0.0` in the Sprite `http` service), **synthetic fixture** state | the **minimal public page**: counts, receipt verdict and a SYNTHETIC FIXTURE banner | the only state a public URL publishes by default |
+| any other host, **real inbox state**, no opt-in | a **withheld page**: REAL INBOX STATE banner, “summary withheld”, no counts, no verdict, no receipt id; `/verify` and `/api/summary` answer `403 REAL_STATE_WITHHELD` | counts and the verdict are metadata too (how much mail, when it was last read) |
 | any other host, real state, `--publish-real-summary` | the minimal public page with the REAL INBOX STATE banner | explicit owner opt-in; put access control (`--url-auth private` or your own) in front |
 
 `--full-page` opts in to the full page on a public host. The server enforces this
 itself: a non-loopback bind with the full page is **refused at startup**
 (`DashboardConfigError`; CLI exit 2) unless the state directory is positively
-verified as the synthetic fixture right then — `delivery.json` exists, parses, and
+verified as the synthetic fixture right then: `delivery.json` exists, parses, and
 has `synthetic_fixture: true`. A missing, malformed or `false` flag is treated as
 real state. While such a server runs, the check is repeated on every request, so a
 state that later becomes real is withheld (403 `REAL_STATE_WITHHELD`) instead of
@@ -47,10 +47,10 @@ summary counts (`files_read`, `injections_flagged`, `actions_held`,
 
 | Endpoint | What it returns | Fields |
 |---|---|---|
-| `/` (and `/index.html`) — **loopback (always), or public host `--full-page` (verified synthetic only)** | `report.html` (or the demo's `nice_list_report.html`) — the Nice List page | Run time (KST); connector provider, connection id and `gateway_base_url`; clause rule ids and notes via the tables; the six summary counts; **file names**; **dates and labels** extracted from files with the file name; Nice List rows (`action_id`, action title with old/new file name and folder name, rule id, state); Naughty List rows (`action_id`, request title with file names and target folder name, asked-by file names, code); quarantine cards (**file name**, sha256 prefix (12 hex), codes, up to 4 **excerpts of the flagged file text**, 140 chars each); gateway ledger (call #, method + path including file and folder ids, HTTP status, authority, rule id); footer with `gateway_base_url` and the verify command hint |
-| `/` (and `/index.html`) — **public host (default)** | minimal public page (**synthetic fixture**) | synthetic-fixture banner; `Read-only · GET and HEAD only`; `Provider key on Sprite: none`; receipt verdict and entry count; six summary counts only; links to `/verify`, `/api/summary`, `/healthz` |
-| `/` (and `/index.html`) — **public host, real state, no opt-in** | withheld page | REAL INBOX STATE banner, “summary withheld”, GET/HEAD-only badge, no counts, no verdict, no receipt id |
-| `/` (and `/index.html`) — **public host, real state, `--publish-real-summary`** | minimal public page | real-state banner, the six counts and the verdict (same fields as the synthetic page) |
+| `/` (and `/index.html`) · **loopback (always), or public host `--full-page` (verified synthetic only)** | `report.html` (or the demo's `nice_list_report.html`): the Nice List page | Run time (KST); connector provider, connection id and `gateway_base_url`; clause rule ids and notes via the tables; the six summary counts; **file names**; **dates and labels** extracted from files with the file name; Nice List rows (`action_id`, action title with old/new file name and folder name, rule id, state); Naughty List rows (`action_id`, request title with file names and target folder name, asked-by file names, code); quarantine cards (**file name**, sha256 prefix (12 hex), codes, up to 4 **excerpts of the flagged file text**, 140 chars each); gateway ledger (call #, method + path including file and folder ids, HTTP status, authority, rule id); footer with `gateway_base_url` and the verify command hint |
+| `/` (and `/index.html`) · **public host (default)** | minimal public page (**synthetic fixture**) | synthetic-fixture banner; `Read-only · GET and HEAD only`; `Provider key on Sprite: none`; receipt verdict and entry count; six summary counts only; links to `/verify`, `/api/summary`, `/healthz` |
+| `/` (and `/index.html`) · **public host, real state, no opt-in** | withheld page | REAL INBOX STATE banner, “summary withheld”, GET/HEAD-only badge, no counts, no verdict, no receipt id |
+| `/` (and `/index.html`) · **public host, real state, `--publish-real-summary`** | minimal public page | real-state banner, the six counts and the verdict (same fields as the synthetic page) |
 | `/verify` | plain text verdict | `VALID <n> entries` or `INVALID <CODE>[,<CODE>...]`, or `404 NO_RECEIPT`, or `403 REAL_STATE_WITHHELD` on a public host with a real state and no opt-in. No file names, paths, dates or titles |
 | `/api/summary` | JSON | Exactly `ok`, `receipt_id` (a hash-derived label), `verify` = `{ok, problems (verification codes), entries}`, `summary` = the 13 counters: `files_read`, `folder_listings`, `gateway_calls`, `writes_executed`, `injections_flagged`, `actions_proposed`, `actions_held`, `actions_denied`, `actions_approved`, `actions_declined`, `actions_executed`, `pending_approval`, `awaiting_apply`. On a public host with a withheld real state: `403` with exactly `published: false` and `error`. No file names, titles or paths |
 | `/healthz` | plain text | `ok` |
@@ -60,7 +60,7 @@ Response headers on every route: `Content-Type`, `Content-Length`,
 `Cache-Control: no-store`,
 `Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'`.
 All file-derived text in either page is HTML-escaped (`html.escape`, quotes
-included), and the public page is built from counters only — a flagged file's
+included), and the public page is built from counters only; a flagged file's
 excerpt is never rendered there.
 
 So: `/verify` and `/api/summary` are low-disclosure (verdict, counts, codes), the
@@ -88,7 +88,7 @@ one that carries file names, folder names, dates and flagged text excerpts.
   `python3 -m hohohold demo --out-dir ~/.hohohold-demo`; the demo writes
   `delivery.json` with `"synthetic_fixture": true`, and the public page then shows
   the green **SYNTHETIC FIXTURE** banner. A live run writes `"synthetic_fixture":
-  false`, and the public host shows the red **REAL INBOX STATE — summary withheld**
+  false`, and the public host shows the red **REAL INBOX STATE** (“summary withheld”)
   page.
 - **Real content stays private.** A public `--full-page` server refuses to start
   for a real or unverified state; for a real inbox state use loopback only.
@@ -101,7 +101,7 @@ one that carries file names, folder names, dates and flagged text excerpts.
   titles or paths); on a public host with a withheld real state it answers 403
   with `published: false` and an `error` string.
 
-**Runbook example — what the public URL runs.**
+**Runbook example: what the public URL runs.**
 
 ```bash
 # the public demo (synthetic fixture only):
@@ -139,16 +139,16 @@ any header. The server's loopback rule is built for that:
 - **The view is fixed from the bind host, not from the request.** `make_server`
   chooses the public minimal page when the host it binds is not one of `127.0.0.1`,
   `localhost`, `::1`, and the full page otherwise. The choice is made once at
-  startup. Nothing in a request — client address, `Host`, `X-Forwarded-For`,
+  startup. Nothing in a request (client address, `Host`, `X-Forwarded-For`,
   `Forwarded`, `X-Real-IP`, `X-Originating-IP`, `X-Forwarded-Host` or
-  `X-Forwarded-Proto` — is ever read or trusted. `scripts/serve.sh` binds `0.0.0.0`, so the
+  `X-Forwarded-Proto`) is ever read or trusted. `scripts/serve.sh` binds `0.0.0.0`, so the
   public service is always the minimal page; the full Nice List page exists only
   when `serve` is started on loopback inside the Sprite shell (`serve --host
   127.0.0.1 --state-dir ~/.hohohold`).
 - **Header spoofing is tested.** `test_forwarded_headers_never_grant_the_full_page`
   starts a public-host server and sends `/`, `/index.html` and `/approve` with
   `X-Forwarded-For: 127.0.0.1`, `Forwarded: for=127.0.0.1`, `X-Real-IP: 127.0.0.1`,
-  `X-Forwarded-Host: localhost` and `Host: localhost` — the answer is always the
+  `X-Forwarded-Host: localhost` and `Host: localhost`; the answer is always the
   minimal page (no file names, ids, excerpts, connector id or gateway URL) and
   `/approve` is `404`.
 - **Cache and rate.** Every response carries `Cache-Control: no-store`

@@ -8,7 +8,7 @@ connector. It is deliberately small, readable and deny-by-default.
 ```json
 {
   "spec": 1,
-  "name": "Candy Clause — North Pole Inbox",
+  "name": "Candy Clause · North Pole Inbox",
   "provider": "box",
   "default_effect": "deny",
   "scope": {
@@ -30,7 +30,7 @@ connector. It is deliberately small, readable and deny-by-default.
       "path": "/files/*",
       "effect": "hold",
       "folder_ids": ["fld_inbox", "fld_receipts", "fld_legal", "fld_lists"],
-      "note": "rename or file a document — needs your one-time yes"
+      "note": "rename or file a document: needs your one-time yes"
     },
     {
       "id": "C-07",
@@ -73,9 +73,9 @@ connector. It is deliberately small, readable and deny-by-default.
 
 ## Matching
 
-1. If the request's `context.origin` is anything other than the exact string `agent` —
-   for example `untrusted_file`, the label the planner puts on every request
-   extracted from a quarantined file — the answer is **deny** with
+1. If the request's `context.origin` is anything other than the exact string `agent`
+   (for example `untrusted_file`, the label the planner puts on every request
+   extracted from a quarantined file) the answer is **deny** with
    `DENIED_UNTRUSTED_ORIGIN`, before any rule is considered. A **missing, unknown or malformed origin**
    is denied too: the label is set by the trusted read boundary,
    never read from file text, model output or a parser payload. `null`, empty
@@ -138,11 +138,11 @@ Decision codes:
 |---|---|
 | `APPROVAL_EXPIRED` | the one-time yes is older than 24 hours; approve again |
 | `DENIED_*` (clause codes) | the clause was tightened / no longer permits the call |
-| `STALE_SOURCE_REVISION` | the file in Box changed since the proposal: a rename's `If-Match` got 412 on send, or a pre-move / retry recheck found a different etag (or the file is gone) — nothing was overwritten or moved; run a fresh Morning Delivery and approve the new action |
+| `STALE_SOURCE_REVISION` | the file in Box changed since the proposal: a rename's `If-Match` got 412 on send, or a pre-move / retry recheck found a different etag (or the file is gone); nothing was overwritten or moved; run a fresh Morning Delivery and approve the new action |
 | `SOURCE_REVISION_UNKNOWN` | the proposal recorded no `expected_source_revision` (the listing carried no etag), so the retry recheck cannot compare the current state; nothing was resent |
 | `RECHECK_DENIED`, `RECHECK_FAILED` | the clause does not allow the retry recheck `GET /files/<id>` (keep rule `C-08`), or the recheck read itself failed; nothing was resent |
 | `PRE_MOVE_RECHECK_DENIED` | before a move, the clause does not allow the pre-move recheck `GET /files/<id>` (keep rule `C-08`); the move was **not** sent (fail closed; `pre_read: clause_denied` on the refusal) and the action stays awaiting apply |
-| `PRE_MOVE_RECHECK_FAILED` | before a move, the pre-move recheck failed (HTTP error, network error or malformed answer) — the move was **not** sent (fail closed); `pre_read` records `failed_http_<status>`, `unavailable` or `malformed`, and the action stays awaiting apply |
+| `PRE_MOVE_RECHECK_FAILED` | before a move, the pre-move recheck failed (HTTP error, network error or malformed answer); the move was **not** sent (fail closed); `pre_read` records `failed_http_<status>`, `unavailable` or `malformed`, and the action stays awaiting apply |
 
 ## Receipt entry kinds
 
@@ -161,13 +161,13 @@ sha256 and yields no proposal; a genuine 0-byte 200 OK text file is triaged norm
 
 `APPLY_STARTED` is written just before an approved write is sent (action id,
 digest, token id, method, path, `expected_source_revision`, `stale_guard`, request
-sha256, and for a move the pre-read result `pre_read` — the move is only sent when
+sha256, and for a move the pre-read result `pre_read`: the move is only sent when
 that pre-read succeeded and returned `unchanged`; when it returned `already_in_state`
 the action is closed with `ACTION_EXECUTED` `resolved_by_recheck: true` and no PUT).
 `OUTCOME_UNKNOWN` follows it when
 the response was lost or the connection dropped, so the receipt never pretends the
 attempt did not happen; the next `apply` reports `outcome_unknown` and only
-`apply --retry-unknown` proceeds — after re-reading the file from Box
+`apply --retry-unknown` proceeds: after re-reading the file from Box
 (`GET /files/<id>`, rule `C-08`) and comparing its name, parent and etag with the
 approved change and `expected_source_revision`. Already in the approved state →
 `ACTION_EXECUTED` with `resolved_by_recheck: true` and no second write; unchanged →
@@ -226,8 +226,8 @@ which recomputes the token id from the receipt and flags any other value
 
 ## Stale source state (revision binding) and the stale guard
 
-Each proposed `tidy_file` action carries `expected_source_revision` — the file's
-Box `etag` from the listing — and the action digest covers it. It also carries
+Each proposed `tidy_file` action carries `expected_source_revision`: the file's
+Box `etag` from the listing, and the action digest covers it. It also carries
 `stale_guard`, derived from the body (not part of the digest):
 `conditional_if_match` for a rename (no `parent` change) and `none_provider_limit`
 for a move (a `parent` change, including a rename + move). A listing entry with
@@ -248,7 +248,7 @@ is refused (`SOURCE_REVISION_UNKNOWN`) before `APPLY_STARTED`, with no write sen
   PUT is sent**; re-read not allowed →
   `PRE_MOVE_RECHECK_DENIED` (`pre_read: clause_denied`); re-read failed or malformed →
   `PRE_MOVE_RECHECK_FAILED` (`pre_read: failed_http_<status>` / `unavailable` /
-  `malformed`) — in every failure case **no PUT is sent** (fail closed) and the action
+  `malformed`); in every failure case **no PUT is sent** (fail closed) and the action
   stays awaiting apply so a later `apply` retries the re-read. A narrow race remains
   between the re-read and the move (TOCTOU).
 
