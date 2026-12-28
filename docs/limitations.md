@@ -39,9 +39,12 @@ Box:
   reproduces the documented gateway semantics (deny-by-default policy, endpoint
   allow/block lists, forwarding limits, gateway errors) and the Box paths the agent
   uses.
-- **No public demo URL, GitHub repository or social post exists yet.** The links
-  in the submission notes and the brief are marked pending until the owner pushes
-  the repository and makes the Sprite dashboard public.
+- **The public demo URL, GitHub repository and Reddit post exist, but they show
+  the synthetic fixture only.** `https://github.com/junseongparkk/ho-ho-hold`,
+  `https://hohohold-caocf.sprites.app` (read-only GitHub Pages mirror:
+  `https://junseongparkk.github.io/ho-ho-hold/`) and
+  `https://www.reddit.com/user/hohohold-dev/comments/1yuw2ad/hohohold_a_personal_box_inbox_agent_for_flyio/`
+  do not run a live Box OAuth connector test; that run is still pending.
 - **Box request paths behind your `gateway_base_url`** should be confirmed against
   the connector detail page's API usage example on the first live run. Ho-Ho-Hold
   treats `gateway_base_url` as an opaque base and appends Box REST paths

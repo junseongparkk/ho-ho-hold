@@ -221,8 +221,9 @@ named as follow-up work in [`docs/trust-model.md`](docs/trust-model.md) §3 and
 The numbers below come from the **offline simulator** (`mockgateway.LocalGateway`),
 run with no Box account, no Fly.io Sprite and no network. They show the policy logic
 and the recorded evidence; they do not by themselves prove the same properties of a
-live connector. A live Fly.io Sprite + Box OAuth run (and a public demo URL) is a
-pending owner step — the five-step live check is in
+live connector. The public demo URL (`https://hohohold-caocf.sprites.app`) serves the
+synthetic fixture only; a live Fly.io Sprite + Box OAuth run is still a pending
+owner step. The five-step live check is in
 [`docs/sprites-deploy.md`](docs/sprites-deploy.md) §4b and
 [`docs/limitations.md`](docs/limitations.md).
 

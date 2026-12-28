@@ -33,7 +33,7 @@ Copy this repository to `/home/sprite/hohohold`. Either clone it inside the Spri
 ```bash
 fly sprites console -o <org> -s hohohold
 # inside the Sprite:
-git clone https://github.com/junseongparkk/hohohold.git /home/sprite/hohohold
+git clone https://github.com/junseongparkk/ho-ho-hold.git /home/sprite/hohohold
 ```
 
 or push a tarball from your machine:
@@ -436,9 +436,10 @@ fly sprites automations get -o <org> hohohold morning-delivery
 ## What this runbook assumes but this package has not done for you
 
 - The Fly.io account, Sprite, Box OAuth consent and connector policy are yours to
-  create — nothing here signs up, pays, or touches Fly.io. No public URL, GitHub
-  repository or social post exists yet; the submission notes mark those links as
-  pending until you run the steps above.
+  create. Nothing here signs up, pays, or touches Fly.io. The public repository
+  (`https://github.com/junseongparkk/ho-ho-hold`) and the public demo of the
+  synthetic fixture (`https://hohohold-caocf.sprites.app`) exist as of 2026-12-28;
+  the live Box OAuth run on the Sprite is still pending.
 - The Box connector grants account-wide `root_readwrite` (not folder-scoped); the
   Candy Clause and the person's yes are the controls on top of it, and a
   process-level compromise of the Sprite would still sit inside that grant.
